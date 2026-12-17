@@ -1,0 +1,8 @@
+.env
+.env.*
+*.env
+github_token.txt
+cloudflare_token.txt
+api_key.txt
+*.pem
+*.key
