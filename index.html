@@ -44,8 +44,15 @@
       </div>
       <div class="hero-visual">
         <div class="hero-image-wrap">
-          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1500&q=85" alt="Ряды серверных стоек в дата-центре" fetchpriority="high">
-          <div class="image-shade"></div>
+          <div class="hero-scene" aria-label="Иллюстрация двух GPU и запущенной модели">
+            <div class="scene-glow"></div>
+            <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
+            <div class="gpu-board board-one"><span class="board-chip">NVIDIA</span><strong>T4</strong><small>GPU · 16 GB</small><i></i></div>
+            <div class="gpu-board board-two"><span class="board-chip">NVIDIA</span><strong>T4</strong><small>GPU · 16 GB</small><i></i></div>
+            <div class="scene-core"><span>Q</span><strong>Qwen 27B</strong><small>MODEL LOADED</small></div>
+            <div class="scene-node node-a">KAGGLE</div><div class="scene-node node-b">CUDA</div><div class="scene-node node-c">API</div>
+            <div class="scene-caption">DUAL GPU INFERENCE <span>● ONLINE</span></div>
+          </div>
           <div class="hero-image-caption"><span class="live-dot"></span> CLOUD GPU SESSION <span class="caption-separator">/</span> T4 × 2</div>
         </div>
         <div class="floating-terminal">
@@ -183,7 +190,11 @@
           <h2>Запусти Qwen 27B в Kaggle</h2>
           <p>В этом примере используется GGUF-квантование <strong>UD-Q4_K_XL</strong> размером примерно 17,4 ГБ и сервер llama.cpp. Скрипт скачивает модель, собирает сервер под архитектуру T4, запускает API и создаёт временный Cloudflare-туннель.</p>
           <div class="model-card">
-            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Макросъёмка электронной платы и микросхем" loading="lazy">
+            <div class="model-visual" aria-hidden="true">
+              <div class="model-visual-orbit"></div><div class="model-visual-chip"><span>Q</span></div>
+              <div class="model-visual-tag">GGUF</div><div class="model-visual-size">27B</div>
+              <div class="model-visual-lines"><i></i><i></i><i></i><i></i></div>
+            </div>
             <div class="model-card-info">
               <span class="mini-tag">МОДЕЛЬ ДЛЯ ЭТОГО ПРИМЕРА</span>
               <strong>Huihui-Qwen3.8-27B-abliterated</strong>
@@ -609,7 +620,14 @@ if __name__ == "__main__":
           <h2>Локальный CLI-агент</h2>
           <p>В исходном тексте упоминается отдельный файл <strong>visual.py</strong> с терминальным интерфейсом. Он задуман как локальный агент: принимает обычные запросы и может работать с файлами, запускать команды, обращаться к GitHub API и Cloudflare API.</p>
           <div class="cli-card">
-            <img src="https://cdn.thenewstack.io/media/2025/04/070f26ca-christina-wocintechchat-com-6dv3pe-jnsg-unsplash-scaled.jpg" alt="Рабочее место разработчика с ноутбуком и мониторами" loading="lazy">
+            <div class="cli-visual" aria-hidden="true">
+              <div class="cli-visual-bar"><i></i><i></i><i></i><span>quetra-agent.exe</span></div>
+              <div class="cli-visual-prompt"><b>›</b> list files in project</div>
+              <div class="cli-visual-output"><span>✓</span> README.md</div>
+              <div class="cli-visual-output"><span>✓</span> app.py</div>
+              <div class="cli-visual-output"><span>✓</span> config.json</div>
+              <div class="cli-visual-cursor">▌</div>
+            </div>
             <div class="cli-card-copy">
               <span class="mini-tag">ЛОКАЛЬНЫЙ ИНСТРУМЕНТ</span>
               <strong>Командная строка + инструменты</strong>
@@ -660,7 +678,9 @@ if __name__ == "__main__":
           <div class="section-kicker">ОБЯЗАТЕЛЬНО ПРОЧИТАЙ</div>
           <h2>Безопасность и приватность</h2>
           <div class="security-hero">
-            <img src="https://redmondmag.com/articles/2026/03/10/-/media/ecg/redmondmag/images/introimages2026/authenticentraintro.jpg" alt="Иллюстрация цифровой защиты и аутентификации" loading="lazy">
+            <div class="security-shield" aria-hidden="true">
+              <svg viewBox="0 0 96 108" role="presentation"><path d="M48 5 84 19v27c0 25-14 43-36 56C26 89 12 71 12 46V19L48 5Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m31 51 11 11 24-27" fill="none" stroke="#b8f56a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
             <div><span class="mini-tag">НЕ ПУБЛИКУЙ СЕКРЕТЫ</span><h3>URL + API KEY = доступ к твоей модели</h3><p>Туннель создаёт публичный адрес. Защита зависит от API-ключа, который ты передаёшь клиентам.</p></div>
           </div>
           <div class="security-list">
