@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060606">
-  <meta name="description" content="Set up Kaggle, check access to GPU T4 ×2, download Qwen 27B and launch llama.cpp with a temporary HTTPS API through Cloudflare Tunnel.">
+  <meta name="description" content="Set up Kaggle, check access to GPU T4 ×2, download Qwen 27B and launch llama.cpp with a temporary HTTPS API through Cloudflare Tunnel, step by step.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Run Qwen 27B on Kaggle — Step-by-Step Guide | Qwen Guide</title>
+  <title>Deploy Qwen 27B on Kaggle — Step-by-Step Setup Guide | Qwen Guide</title>
   <link rel="canonical" href="https://tandi345645321.github.io/gaid/en/guide.html">
   <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/guide.html">
   <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/guide.html">
@@ -75,7 +75,7 @@
 <div class="docs-layout page-wrap">
   <aside class="docs-aside"><div class="aside-title">IN THIS SECTION</div><a href="#account">01 Kaggle account</a><a href="#verification">Identity check</a><a href="#accelerator">02 GPU T4 ×2</a><a href="#model">03 Model and server</a><a href="#tunnel">04 Cloudflare URL</a><a href="#after">After launch</a><div class="aside-note"><span>MODEL</span><strong>Qwen 27B</strong><small>GGUF · UD-Q4_K_XL</small></div></aside>
   <article class="docs-article">
-    <div class="eyebrow">GUIDE / 01</div><h1>Deploy<br>on Kaggle.</h1><p class="article-lead">Prepare the cloud runtime, select two T4 GPUs and launch an OpenAI-compatible server with Qwen 27B.</p>
+    <div class="eyebrow" id="account">GUIDE / 01</div><h1>Deploy<br>on Kaggle.</h1><p class="article-lead">Prepare the cloud runtime, select two T4 GPUs and launch an OpenAI-compatible server with Qwen 27B.</p>
     <div class="section-label"><span>01</span><span>Kaggle account</span></div>
     <p>Create an account or sign in at <a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer">kaggle.com</a>. GPU access depends on account status, region and the platform's current quotas.</p>
     <section class="doc-section" id="verification"><div class="section-label"><span>verification</span><h2>Account verification</h2></div><p>If your account presents a face verification step to enable access, complete it inside Kaggle's official interface. For the face-verification route described here, a passport is not required. Do not send documents to third-party sites or use unofficial verification services.</p><p class="muted-copy">Face verification is not a universal requirement for every user. Kaggle may separately request phone verification or show other GPU access conditions. Follow the actual prompt shown in your account.</p><figure class="guide-figure"><img src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="Kaggle notebook settings menu showing the GPU T4 x2 accelerator option" loading="lazy" width="1280" height="640"><figcaption>Example of the GPU T4 ×2 selection in Kaggle notebook settings.</figcaption></figure></section>
