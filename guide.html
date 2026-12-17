@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060606">
-  <meta name="description" content="Настрой Kaggle, проверь доступ к GPU T4 ×2, скачай Qwen 27B и запусти llama.cpp с временным HTTPS API через Cloudflare Tunnel.">
+  <meta name="description" content="Настрой Kaggle, проверь доступ к GPU T4 ×2, скачай Qwen 27B и запусти llama.cpp с временным HTTPS API через Cloudflare Tunnel. Всё по шагам.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <title>Запуск Qwen 27B на Kaggle — пошаговый гайд | Qwen Guide</title>
+  <title>Запуск Qwen 27B на Kaggle — пошаговая настройка | Qwen Guide</title>
   <link rel="canonical" href="https://tandi345645321.github.io/gaid/guide.html">
   <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/guide.html">
   <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/guide.html">
@@ -75,7 +75,7 @@
 <div class="docs-layout page-wrap">
   <aside class="docs-aside"><div class="aside-title">В ЭТОМ РАЗДЕЛЕ</div><a href="#account">01 Аккаунт Kaggle</a><a href="#verification">Проверка личности</a><a href="#accelerator">02 GPU T4 ×2</a><a href="#model">03 Модель и сервер</a><a href="#tunnel">04 Cloudflare URL</a><a href="#after">После запуска</a><div class="aside-note"><span>МОДЕЛЬ</span><strong>Qwen 27B</strong><small>GGUF · UD-Q4_K_XL</small></div></aside>
   <article class="docs-article">
-    <div class="eyebrow">РУКОВОДСТВО / 01</div><h1>Развёртывание<br>в Kaggle.</h1><p class="article-lead">Подготовь облачную среду, выбери две T4 и запусти OpenAI-совместимый сервер с моделью Qwen 27B.</p>
+    <div class="eyebrow" id="account">РУКОВОДСТВО / 01</div><h1>Развёртывание<br>в Kaggle.</h1><p class="article-lead">Подготовь облачную среду, выбери две T4 и запусти OpenAI-совместимый сервер с моделью Qwen 27B.</p>
     <div class="section-label"><span>01</span><span>Аккаунт Kaggle</span></div>
     <p>Создай аккаунт или войди на <a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer">kaggle.com</a>. Для работы с GPU доступность ускорителя зависит от статуса аккаунта, региона и действующих лимитов платформы.</p>
     <section class="doc-section" id="verification"><div class="section-label"><span>verification</span><h2>Проверка аккаунта</h2></div><p>Если для получения доступа в твоём аккаунте появляется проверка по лицу, пройди её в официальном интерфейсе Kaggle. Для описанного тобой способа подтверждения по лицу паспорт не нужен. Не отправляй документы на сторонние сайты и не используй неофициальные сервисы проверки.</p>
