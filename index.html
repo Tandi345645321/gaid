@@ -1,765 +1,155 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d12">
-  <meta name="description" content="Пошаговый гайд: Qwen 27B на двух NVIDIA T4 в Kaggle, OpenAI-совместимый API через Cloudflare Tunnel и подключение Telegram-бота и DeepSeek Harness.">
-  <title>Qwen 27B на Kaggle — подробный гайд</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060606">
+  <meta name="description" content="Пошаговое руководство по запуску Qwen 27B на двух NVIDIA T4 в Kaggle. Настрой GPU, получи OpenAI API и подключи Telegram-бота.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Qwen Guide — запуск Qwen 27B на Kaggle и подключение API</title>
+  <link rel="canonical" href="https://tandi345645321.github.io/gaid/index.html">
+  <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/index.html">
+  <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://tandi345645321.github.io/gaid/index.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Qwen Guide">
+  <meta property="og:title" content="Qwen Guide — запуск Qwen 27B на Kaggle и подключение API">
+  <meta property="og:description" content="Пошаговое руководство по запуску Qwen 27B на двух NVIDIA T4 в Kaggle. Настрой GPU, получи OpenAI API и подключи Telegram-бота.">
+  <meta property="og:url" content="https://tandi345645321.github.io/gaid/index.html">
+  <meta property="og:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen Guide — запуск Qwen 27B на Kaggle и подключение API">
+  <meta name="twitter:description" content="Пошаговое руководство по запуску Qwen 27B на двух NVIDIA T4 в Kaggle. Настрой GPU, получи OpenAI API и подключи Telegram-бота.">
+  <meta name="twitter:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qwen-guide-theme");
+        const preferred = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="./styles.css" as="style">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/","logo":"https://tandi345645321.github.io/gaid/favicon.svg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/","inLanguage":"ru","potentialAction":{"@type":"SearchAction","target":"https://tandi345645321.github.io/gaid/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script defer src="./assets/liquid-glass.min.js"></script>
+  <script defer src="./script.js"></script>
 </head>
-<body>
-  <div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
-
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="На главную">
-      <span class="brand-mark">Q</span>
-      <span>QWEN<span class="brand-muted">LAB</span></span>
-    </a>
-    <nav class="top-nav" aria-label="Основная навигация">
-      <a href="#start">Начало</a>
-      <a href="#kaggle">Kaggle</a>
-      <a href="#clients">Подключение</a>
-      <a href="#security">Безопасность</a>
-    </nav>
-    <a class="top-action" href="#kaggle">Открыть инструкцию <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Практический гайд · Kaggle + llama.cpp</div>
-        <h1>Запусти <span>Qwen 27B</span><br>на бесплатных GPU</h1>
-        <p class="hero-lead">Разворачиваем модель на двух NVIDIA T4 в Kaggle, поднимаем OpenAI-совместимый API и подключаем к нему Telegram-бота и локальные инструменты.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#start">Начать настройку <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="https://github.com/Tandi345645321/gaid" target="_blank" rel="noreferrer">Исходники на GitHub ↗</a>
-        </div>
-        <div class="hero-note"><span class="note-icon">i</span> Это не отдельный физический компьютер, а удалённая GPU-сессия в облаке Kaggle.</div>
+<body data-glass-source="#glass-wallpaper">
+  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" data-glass="panel">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Qwen Guide — Главная">
+        <span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span>
+      </a>
+      <nav class="primary-nav" data-glass="tabs" aria-label="Главная навигация"><a href="index.html" aria-current="page">Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" >Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" >FAQ</a></nav>
+      <div class="header-actions">
+        <a class="icon-link search-link" href="search.html" aria-label="Поиск" title="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        <a class="language-switch" data-glass="button" href="en/index.html" aria-label="Switch to English">RU</a>
+        <button class="icon-link theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="mobile-menu" type="button" aria-expanded="false" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-      <div class="hero-visual">
-        <div class="hero-image-wrap">
-          <div class="hero-scene" aria-label="Иллюстрация двух GPU и запущенной модели">
-            <div class="scene-glow"></div>
-            <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
-            <div class="gpu-board board-one"><span class="board-chip">NVIDIA</span><strong>T4</strong><small>GPU · 16 GB</small><i></i></div>
-            <div class="gpu-board board-two"><span class="board-chip">NVIDIA</span><strong>T4</strong><small>GPU · 16 GB</small><i></i></div>
-            <div class="scene-core"><span>Q</span><strong>Qwen 27B</strong><small>MODEL LOADED</small></div>
-            <div class="scene-node node-a">KAGGLE</div><div class="scene-node node-b">CUDA</div><div class="scene-node node-c">API</div>
-            <div class="scene-caption">DUAL GPU INFERENCE <span>● ONLINE</span></div>
-          </div>
-          <div class="hero-image-caption"><span class="live-dot"></span> CLOUD GPU SESSION <span class="caption-separator">/</span> T4 × 2</div>
-        </div>
-        <div class="floating-terminal">
-          <div class="terminal-head"><span></span><span></span><span></span><small>runtime.status</small></div>
-          <div class="terminal-line"><i>$</i> nvidia-smi</div>
-          <div class="terminal-ok">✓ 2 × Tesla T4 detected</div>
-          <div class="terminal-line"><i>$</i> llama-server --host 127.0.0.1</div>
-          <div class="terminal-ok">✓ OpenAI API ready</div>
-          <div class="terminal-url">https://••••••.trycloudflare.com/v1</div>
-        </div>
-      </div>
-      <div class="hero-bottom">
-        <span>01 / ПОДГОТОВКА</span>
-        <span>02 / ЗАПУСК МОДЕЛИ</span>
-        <span>03 / ПОДКЛЮЧЕНИЕ КЛИЕНТОВ</span>
-        <span class="hero-scroll">SCROLL TO EXPLORE ↓</span>
-      </div>
-    </section>
-
-    <section class="metrics" aria-label="Основные параметры">
-      <div class="metric"><strong>27B</strong><span>параметров модели</span></div>
-      <div class="metric"><strong>2 × T4</strong><span>GPU в Kaggle</span></div>
-      <div class="metric"><strong>17,4 GB</strong><span>квант UD-Q4_K_XL</span></div>
-      <div class="metric"><strong>≈11–13</strong><span>токенов/с — оценка из исходного теста</span></div>
-    </section>
-
-    <div class="docs-layout">
-      <aside class="sidebar">
-        <div class="sidebar-label">СОДЕРЖАНИЕ</div>
-        <a class="toc-link active" href="#start"><span>01</span> Что понадобится</a>
-        <a class="toc-link" href="#verification"><span>02</span> Проверка Kaggle</a>
-        <a class="toc-link" href="#kaggle"><span>03</span> Запуск модели</a>
-        <a class="toc-link" href="#test"><span>04</span> Проверка API</a>
-        <a class="toc-link" href="#telegram"><span>05</span> Telegram-бот</a>
-        <a class="toc-link" href="#cli"><span>06</span> CLI-агент</a>
-        <a class="toc-link" href="#dsh"><span>07</span> DeepSeek Harness</a>
-        <a class="toc-link" href="#security"><span>08</span> Безопасность</a>
-        <a class="toc-link" href="#troubleshooting"><span>09</span> Решение проблем</a>
-        <div class="sidebar-card">
-          <div class="sidebar-card-icon">↗</div>
-          <strong>Нужна первоисточники?</strong>
-          <p>Все ключевые сервисы и репозитории собраны в конце гайда.</p>
-          <a href="#links">Перейти к ссылкам</a>
-        </div>
-      </aside>
-
-      <article class="content">
-        <section class="intro-section" id="start">
-          <div class="section-kicker">ПЕРЕД СТАРТОМ</div>
-          <h2>Что мы в итоге получим</h2>
-          <p class="section-lead">Модель будет работать удалённо на GPU Kaggle. Через Cloudflare Quick Tunnel мы получим временный HTTPS-адрес, а приложения на компьютере смогут обращаться к модели по стандартному OpenAI API.</p>
-          <div class="flow">
-            <div class="flow-item">
-              <div class="flow-icon">▦</div>
-              <strong>Kaggle</strong>
-              <span>Две NVIDIA T4</span>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-item">
-              <div class="flow-icon">◈</div>
-              <strong>llama.cpp</strong>
-              <span>Запуск Qwen 27B</span>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-item">
-              <div class="flow-icon">⌁</div>
-              <strong>Cloudflare</strong>
-              <span>Временный HTTPS URL</span>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-item">
-              <div class="flow-icon">✳</div>
-              <strong>Клиенты</strong>
-              <span>Бот, DSH, Python</span>
-            </div>
-          </div>
-          <div class="info-panel">
-            <span class="panel-icon">i</span>
-            <p><strong>Важно понимать:</strong> 2 × T4 — это две отдельные видеокарты с собственной памятью, а не одна видеокарта с единым непрерывным объёмом VRAM. llama.cpp распределяет слои модели между ними.</p>
-          </div>
-
-          <h3>Что понадобится</h3>
-          <div class="requirements-grid">
-            <div class="requirement">
-              <span class="req-number">01</span>
-              <div><strong>Аккаунт Kaggle</strong><p>Для запуска удалённого ноутбука и использования GPU.</p><a href="https://www.kaggle.com/" target="_blank" rel="noreferrer">Открыть Kaggle ↗</a></div>
-            </div>
-            <div class="requirement">
-              <span class="req-number">02</span>
-              <div><strong>Компьютер с Windows / macOS / Linux</strong><p>Для проверки API и запуска клиентов. Локальная мощная видеокарта не нужна.</p></div>
-            </div>
-            <div class="requirement">
-              <span class="req-number">03</span>
-              <div><strong>Python 3.10 или новее</strong><p>Для тестового запроса и Telegram-бота.</p><code>pip install openai httpx requests</code></div>
-            </div>
-            <div class="requirement">
-              <span class="req-number">04</span>
-              <div><strong>Telegram-бот — по желанию</strong><p>Токен можно создать через официальный BotFather.</p><a href="https://t.me/BotFather" target="_blank" rel="noreferrer">Открыть BotFather ↗</a></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="verification" class="guide-section">
-          <div class="section-kicker">ШАГ 01</div>
-          <h2>Подготовь аккаунт Kaggle</h2>
-          <p>GPU-ускоритель может быть недоступен, пока аккаунт не прошёл необходимые проверки. Сначала войди в Kaggle, открой настройки аккаунта и проверь статус подтверждения.</p>
-          <div class="verification-card">
-            <div class="verification-illustration">
-              <div class="face-frame"><span class="face-head"></span><span class="face-shoulders"></span><span class="scan-line"></span></div>
-              <div class="scan-corner corner-tl"></div><div class="scan-corner corner-tr"></div><div class="scan-corner corner-bl"></div><div class="scan-corner corner-br"></div>
-            </div>
-            <div class="verification-copy">
-              <span class="mini-tag">ПРОВЕРКА АККАУНТА</span>
-              <h3>Подтверждение по лицу</h3>
-              <p>Если для твоего аккаунта Kaggle показывает дополнительную проверку по лицу, пройди её в официальном окне сервиса. В описанном здесь сценарии паспорт не требуется: используй именно тот способ, который предлагает интерфейс.</p>
-              <p class="small-muted">Проверка лица не является универсальным требованием для каждого аккаунта. Kaggle также может попросить подтвердить номер телефона — это отдельный этап, связанный с доступом к GPU и интернету в ноутбуках.</p>
-              <a class="text-link" href="https://www.kaggle.com/settings" target="_blank" rel="noreferrer">Открыть настройки Kaggle ↗</a>
-            </div>
-          </div>
-          <div class="steps-list">
-            <div class="step-row"><span>1</span><p>Войди в аккаунт Kaggle и открой <strong>Settings</strong>.</p></div>
-            <div class="step-row"><span>2</span><p>Проверь раздел подтверждения телефона. Если Kaggle запрашивает дополнительную проверку личности, следуй только официальной инструкции на сайте.</p></div>
-            <div class="step-row"><span>3</span><p>Открой <strong>Code → New Notebook</strong> и перейди в настройки ноутбука.</p></div>
-            <div class="step-row"><span>4</span><p>В поле <strong>Accelerator</strong> выбери <strong>GPU T4 x2</strong>, если этот вариант доступен твоему аккаунту.</p></div>
-          </div>
-          <figure class="image-figure">
-            <img src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="Пример меню выбора GPU T4 x2 в настройках Kaggle" loading="lazy">
-            <figcaption>Пример выбора GPU T4 ×2. Интерфейс Kaggle со временем может меняться.</figcaption>
-          </figure>
-          <div class="warning-panel"><span>!</span><p>Не используй чужие документы, аккаунты или сторонние способы обхода проверки. Если проверка не проходит, воспользуйся официальной поддержкой Kaggle.</p></div>
-        </section>
-
-        <section id="kaggle" class="guide-section">
-          <div class="section-kicker">ШАГ 02</div>
-          <h2>Запусти Qwen 27B в Kaggle</h2>
-          <p>В этом примере используется GGUF-квантование <strong>UD-Q4_K_XL</strong> размером примерно 17,4 ГБ и сервер llama.cpp. Скрипт скачивает модель, собирает сервер под архитектуру T4, запускает API и создаёт временный Cloudflare-туннель.</p>
-          <div class="model-card">
-            <div class="model-visual" aria-hidden="true">
-              <div class="model-visual-orbit"></div><div class="model-visual-chip"><span>Q</span></div>
-              <div class="model-visual-tag">GGUF</div><div class="model-visual-size">27B</div>
-              <div class="model-visual-lines"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="model-card-info">
-              <span class="mini-tag">МОДЕЛЬ ДЛЯ ЭТОГО ПРИМЕРА</span>
-              <strong>Huihui-Qwen3.8-27B-abliterated</strong>
-              <p>GGUF · UD-Q4_K_XL · 17,4 ГБ</p>
-              <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF" target="_blank" rel="noreferrer">Открыть модель на Hugging Face ↗</a>
-            </div>
-          </div>
-          <h3>2.1 Установи зависимости</h3>
-          <p>В первой ячейке ноутбука выполни:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>PYTHON · KAGGLE CELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>!pip -q install -U huggingface_hub requests</code></pre>
-          </div>
-          <h3>2.2 Основная ячейка запуска</h3>
-          <p>Вставь код ниже в следующую ячейку и запусти. Первая сборка llama.cpp может занять заметное время. Не закрывай ноутбук, пока модель загружается и сервер запускается.</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>PYTHON · ОСНОВНОЙ СКРИПТ</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre class="code-large"><code>import os
-import re
-import time
-import subprocess
-import pathlib
-import secrets
-import requests
-
-from huggingface_hub import snapshot_download
-
-# Настройки
-PORT = 8085
-API_KEY = secrets.token_urlsafe(32)
-
-MODEL_DIR = pathlib.Path("/kaggle/working/Qwen3.8-27B")
-MODEL_NAME = "Huihui-Qwen3.8-27B-abliterated-UD-Q4_K_XL.gguf"
-MODEL_PATH = MODEL_DIR / MODEL_NAME
-
-LLAMA_DIR = pathlib.Path("/kaggle/working/llama.cpp")
-SERVER = LLAMA_DIR / "build" / "bin" / "llama-server"
-
-CF_BIN = pathlib.Path("/kaggle/working/cloudflared")
-CF_URL = (
-    "https://github.com/cloudflare/cloudflared/"
-    "releases/latest/download/cloudflared-linux-amd64"
-)
-
-# Остановить процессы от предыдущего запуска этой ячейки
-for name in ("srv_proc", "cf_proc"):
-    old_proc = globals().get(name)
-    if old_proc is not None and old_proc.poll() is None:
-        old_proc.terminate()
-
-# 1. Скачать GGUF-модель
-if not MODEL_PATH.exists():
-    print("Скачиваю модель. Это файл примерно 17,4 ГБ...")
-    snapshot_download(
-        repo_id="huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-        allow_patterns=[MODEL_NAME],
-        local_dir=str(MODEL_DIR),
-    )
-print("Модель готова:", MODEL_PATH)
-
-# 2. Скачать исходники llama.cpp и собрать сервер под T4 (sm_75)
-if not SERVER.exists():
-    if not LLAMA_DIR.exists():
-        subprocess.run(
-            [
-                "git", "clone", "--depth", "1",
-                "https://github.com/ggml-org/llama.cpp.git",
-                str(LLAMA_DIR),
-            ],
-            check=True,
-        )
-
-    subprocess.run(
-        [
-            "cmake", "-S", ".", "-B", "build",
-            "-DGGML_CUDA=ON",
-            "-DCMAKE_CUDA_ARCHITECTURES=75",
-            "-DGGML_NATIVE=OFF",
-            "-DLLAMA_BUILD_TESTS=OFF",
-            "-DLLAMA_BUILD_EXAMPLES=OFF",
-            "-DLLAMA_CURL=OFF",
-        ],
-        cwd=str(LLAMA_DIR),
-        check=True,
-    )
-    subprocess.run(
-        [
-            "cmake", "--build", "build",
-            "--target", "llama-server",
-            "-j", "2",
-        ],
-        cwd=str(LLAMA_DIR),
-        check=True,
-    )
-print("llama-server готов")
-
-# 3. Скачать Cloudflare Tunnel
-if not CF_BIN.exists():
-    response = requests.get(CF_URL, stream=True, timeout=120)
-    response.raise_for_status()
-    with open(CF_BIN, "wb") as file:
-        for chunk in response.iter_content(chunk_size=1024 * 1024):
-            if chunk:
-                file.write(chunk)
-    CF_BIN.chmod(0o755)
-print("cloudflared готов")
-
-# 4. Запустить llama.cpp API
-env = os.environ.copy()
-extra_libs = [
-    "/usr/local/nvidia/lib64",
-    "/usr/local/cuda/lib64",
-    "/usr/lib/x86_64-linux-gnu",
-]
-env["LD_LIBRARY_PATH"] = ":".join(
-    extra_libs + [env.get("LD_LIBRARY_PATH", "")]
-)
-
-server_log = open("/kaggle/working/llama-server.log", "w")
-srv_proc = subprocess.Popen(
-    [
-        str(SERVER),
-        "-m", str(MODEL_PATH),
-        "-ngl", "99",
-        "--split-mode", "layer",
-        "--tensor-split", "1,1",
-        "-c", "8192",
-        "--host", "127.0.0.1",
-        "--port", str(PORT),
-        "--api-key", API_KEY,
-    ],
-    stdout=server_log,
-    stderr=subprocess.STDOUT,
-    env=env,
-    start_new_session=True,
-)
-
-# 5. Дождаться готовности API
-ready = False
-for _ in range(180):
-    time.sleep(2)
-    try:
-        check = requests.get(
-            f"http://127.0.0.1:{PORT}/health",
-            timeout=3,
-        )
-        if check.status_code == 200:
-            ready = True
-            break
-    except requests.RequestException:
-        pass
-
-if not ready:
-    server_log.flush()
-    with open("/kaggle/working/llama-server.log") as file:
-        print(file.read()[-5000:])
-    raise RuntimeError("llama-server не запустился. Проверь лог выше.")
-
-print("llama-server отвечает")
-
-# 6. Запустить временный Cloudflare Tunnel
-cf_log = open("/kaggle/working/cloudflared.log", "w")
-cf_proc = subprocess.Popen(
-    [
-        str(CF_BIN), "tunnel",
-        "--url", f"http://127.0.0.1:{PORT}",
-        "--no-autoupdate",
-    ],
-    stdout=cf_log,
-    stderr=subprocess.STDOUT,
-    start_new_session=True,
-)
-
-public_url = None
-for _ in range(90):
-    time.sleep(2)
-    cf_log.flush()
-    with open("/kaggle/working/cloudflared.log") as file:
-        logs = file.read()
-    match = re.search(
-        r"https://[a-zA-Z0-9-]+\\.trycloudflare\\.com",
-        logs,
-    )
-    if match:
-        public_url = match.group(0)
-        break
-    if cf_proc.poll() is not None:
-        break
-
-if not public_url:
-    with open("/kaggle/working/cloudflared.log") as file:
-        print(file.read()[-5000:])
-    raise RuntimeError("Cloudflare Tunnel не запустился.")
-
-print("\\n" + "=" * 54)
-print("BASE URL :", public_url + "/v1")
-print("API KEY  :", API_KEY)
-print("MODEL    : local")
-print("=" * 54)
-print("Сохрани URL и ключ. Не публикуй их вместе.")</code></pre>
-          </div>
-          <div class="info-panel">
-            <span class="panel-icon">↗</span>
-            <p>В конце ячейки появятся <strong>BASE URL</strong>, <strong>API KEY</strong> и имя модели <strong>local</strong>. Сохрани их: они понадобятся клиентам. Ключ создаётся заново при каждом новом запуске ячейки.</p>
-          </div>
-          <h3>Что важно во время запуска</h3>
-          <ul class="clean-list">
-            <li>Не переключай Accelerator после старта сервера — Kaggle может перезапустить сессию.</li>
-            <li>При первом запуске скачивается большой файл модели и собирается llama.cpp.</li>
-            <li>Файлы в рабочей среде Kaggle не следует считать постоянным хранилищем: после остановки или сброса сессии их может не остаться.</li>
-            <li>Доступность GPU, лимиты и длительность сессии зависят от действующих ограничений Kaggle.</li>
-          </ul>
-        </section>
-
-        <section id="test" class="guide-section">
-          <div class="section-kicker">ШАГ 03</div>
-          <h2>Проверь API с компьютера</h2>
-          <p>Сначала установи библиотеку OpenAI и Requests:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>WINDOWS · POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>py -m pip install -U openai httpx requests</code></pre>
-          </div>
-          <p>Задай адрес и ключ из вывода Kaggle. В PowerShell это можно сделать так:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>WINDOWS · POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>$env:LLM_BASE_URL="https://ВАШ-АДРЕС.trycloudflare.com/v1"
-$env:LLM_API_KEY="ТВОЙ_СГЕНЕРИРОВАННЫЙ_КЛЮЧ"</code></pre>
-          </div>
-          <p>Создай файл <strong>test_api.py</strong> и вставь запрос:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>PYTHON · test_api.py</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>import os
-from openai import OpenAI
-
-base_url = os.environ["LLM_BASE_URL"]
-api_key = os.environ["LLM_API_KEY"]
-
-client = OpenAI(
-    base_url=base_url,
-    api_key=api_key,
-    timeout=300.0,
-)
-
-response = client.chat.completions.create(
-    model="local",
-    messages=[
-        {"role": "user", "content": "Привет! Кратко представься."}
-    ],
-    max_tokens=128,
-)
-
-print(response.choices[0].message.content)</code></pre>
-          </div>
-          <div class="success-panel"><span>✓</span><p>Если в консоли появился ответ модели, API работает. Теперь можно подключать Telegram-бота или другой OpenAI-совместимый клиент.</p></div>
-        </section>
-
-        <section id="telegram" class="guide-section">
-          <div class="section-kicker">ШАГ 04 · ПО ЖЕЛАНИЮ</div>
-          <h2>Подключи Telegram-бота</h2>
-          <p>Создай бота через <a href="https://t.me/BotFather" target="_blank" rel="noreferrer">официальный BotFather</a>, скопируй токен и задай три переменные в PowerShell. Токен не вставляй в публичный код.</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>WINDOWS · POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>$env:TELEGRAM_BOT_TOKEN="ТОКЕН_ОТ_BOTFATHER"
-$env:LLM_BASE_URL="https://ВАШ-АДРЕС.trycloudflare.com/v1"
-$env:LLM_API_KEY="ТВОЙ_API_KEY"</code></pre>
-          </div>
-          <p>Установи зависимости:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>CMD / POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>py -m pip install -U pyTelegramBotAPI openai httpx</code></pre>
-          </div>
-          <p>Создай файл <strong>bot.py</strong>:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>PYTHON · bot.py</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre class="code-large"><code>import os
-import telebot
-import httpx
-
-from openai import OpenAI
-from telebot.types import Message
-
-BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-BASE_URL = os.environ["LLM_BASE_URL"]
-API_KEY = os.environ["LLM_API_KEY"]
-
-bot = telebot.TeleBot(BOT_TOKEN)
-
-client = OpenAI(
-    base_url=BASE_URL,
-    api_key=API_KEY,
-    timeout=300.0,
-    max_retries=0,
-    http_client=httpx.Client(
-        timeout=300.0,
-        trust_env=False,
-    ),
-)
-
-chat_history = {}
-system_prompts = {}
-
-MAX_HISTORY_MESSAGES = 16
-MAX_OUTPUT_TOKENS = 2048
-
-
-def get_messages(chat_id):
-    messages = []
-    system_prompt = system_prompts.get(chat_id)
-
-    if system_prompt:
-        messages.append({
-            "role": "system",
-            "content": system_prompt,
-        })
-
-    messages.extend(chat_history.get(chat_id, []))
-    return messages
-
-
-def split_long_text(text, limit=3900):
-    return [
-        text[i:i + limit]
-        for i in range(0, len(text), limit)
-    ]
-
-
-@bot.message_handler(commands=["start"])
-def start(message: Message):
-    bot.reply_to(
-        message,
-        "Бот запущен. Отправь текстовый запрос.\\n"
-        "/reset — очистить историю.\\n"
-        "/sys текст — задать системную инструкцию.\\n"
-        "/sys — сбросить её.",
-    )
-
-
-@bot.message_handler(commands=["reset"])
-def reset(message: Message):
-    chat_history[message.chat.id] = []
-    bot.reply_to(message, "История диалога очищена.")
-
-
-@bot.message_handler(commands=["sys"])
-def set_system_prompt(message: Message):
-    prompt = message.text[len("/sys"):].strip()
-    chat_id = message.chat.id
-
-    if not prompt:
-        system_prompts.pop(chat_id, None)
-        bot.reply_to(message, "Системная инструкция сброшена.")
-        return
-
-    system_prompts[chat_id] = prompt
-    bot.reply_to(message, "Системная инструкция установлена.")
-
-
-@bot.message_handler(
-    content_types=["text"],
-    func=lambda message: True,
-)
-def handle_text(message: Message):
-    chat_id = message.chat.id
-    user_text = message.text.strip()
-
-    if not user_text:
-        return
-
-    history = chat_history.setdefault(chat_id, [])
-    history.append({
-        "role": "user",
-        "content": user_text,
-    })
-
-    if len(history) > MAX_HISTORY_MESSAGES:
-        chat_history[chat_id] = history[-MAX_HISTORY_MESSAGES:]
-
-    bot.send_chat_action(chat_id, "typing")
-
-    try:
-        response = client.chat.completions.create(
-            model="local",
-            messages=get_messages(chat_id),
-            max_tokens=MAX_OUTPUT_TOKENS,
-            temperature=0.7,
-        )
-
-        answer = response.choices[0].message.content or "Пустой ответ."
-        chat_history[chat_id].append({
-            "role": "assistant",
-            "content": answer,
-        })
-
-        for part in split_long_text(answer):
-            bot.send_message(chat_id, part)
-
-    except Exception as error:
-        # Не отправляй пользователям секретные значения из окружения.
-        print("Ошибка запроса:", type(error).__name__, str(error))
-        bot.send_message(
-            chat_id,
-            "Не удалось получить ответ. Проверь API и логи на компьютере.",
-        )
-
-
-if __name__ == "__main__":
-    print("Telegram-бот запущен.")
-    bot.infinity_polling(
-        timeout=30,
-        long_polling_timeout=20,
-    )</code></pre>
-          </div>
-          <p>Запусти бота из той же консоли, где заданы переменные:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>CMD / POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>py bot.py</code></pre>
-          </div>
-          <div class="info-panel"><span class="panel-icon">i</span><p>История этого простого бота хранится только в оперативной памяти процесса и очищается после перезапуска. Бот обрабатывает текстовые сообщения; фото, документы и голосовые сообщения здесь не реализованы.</p></div>
-        </section>
-
-        <section id="cli" class="guide-section">
-          <div class="section-kicker">ШАГ 05 · ДОПОЛНИТЕЛЬНО</div>
-          <h2>Локальный CLI-агент</h2>
-          <p>В исходном тексте упоминается отдельный файл <strong>visual.py</strong> с терминальным интерфейсом. Он задуман как локальный агент: принимает обычные запросы и может работать с файлами, запускать команды, обращаться к GitHub API и Cloudflare API.</p>
-          <div class="cli-card">
-            <div class="cli-visual" aria-hidden="true">
-              <div class="cli-visual-bar"><i></i><i></i><i></i><span>quetra-agent.exe</span></div>
-              <div class="cli-visual-prompt"><b>›</b> list files in project</div>
-              <div class="cli-visual-output"><span>✓</span> README.md</div>
-              <div class="cli-visual-output"><span>✓</span> app.py</div>
-              <div class="cli-visual-output"><span>✓</span> config.json</div>
-              <div class="cli-visual-cursor">▌</div>
-            </div>
-            <div class="cli-card-copy">
-              <span class="mini-tag">ЛОКАЛЬНЫЙ ИНСТРУМЕНТ</span>
-              <strong>Командная строка + инструменты</strong>
-              <p>В описанном варианте предусмотрены чтение, создание и удаление файлов, просмотр каталогов, запуск команд и работа с API.</p>
-            </div>
-          </div>
-          <h3>Команды, перечисленные в исходном описании</h3>
-          <div class="command-grid">
-            <div><code>url &lt;адрес&gt;</code><span>Сменить адрес API</span></div>
-            <div><code>ping</code><span>Проверить связь с моделью</span></div>
-            <div><code>chat &lt;текст&gt;</code><span>Обычный чат без инструментов</span></div>
-            <div><code>hist</code><span>Очистить историю</span></div>
-            <div><code>help / info</code><span>Справка и сведения</span></div>
-            <div><code>clear / exit</code><span>Очистка экрана и выход</span></div>
-          </div>
-          <div class="warning-panel"><span>!</span><p>Сам файл visual.py в переданном тексте отсутствует, поэтому здесь не размещена кнопка несуществующей загрузки. Перед использованием агента с доступом к файлам и командам проверь его исходный код. Не давай ему доступ ко всему диску или к папкам с личными данными.</p></div>
-          <p>Токены GitHub и Cloudflare, если они действительно нужны агенту, должны храниться вне репозитория — например, в переменных окружения. Не вставляй секреты в скрипт и не загружай их на GitHub.</p>
-        </section>
-
-        <section id="dsh" class="guide-section">
-          <div class="section-kicker">ШАГ 06 · ПО ЖЕЛАНИЮ</div>
-          <h2>Подключение к DeepSeek Harness</h2>
-          <p>DeepSeek Harness поддерживает пользовательские OpenAI-совместимые API. Запусти веб-интерфейс:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>CMD / POWERSHELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>npx @deepseek-ai/dsh web</code></pre>
-          </div>
-          <p>В актуальной инструкции DSH указывается современная версия Node.js (например, 22.19+ или 24+). После запуска открой локальный адрес, который покажет консоль, и перейди в <strong>Settings → Models</strong>.</p>
-          <div class="dsh-preview">
-            <div class="dsh-top"><span class="dsh-dot"></span> CUSTOM MODEL API <span class="dsh-status">LOCAL PROVIDER</span></div>
-            <div class="dsh-field"><label>Provider ID</label><strong>local-qwen</strong></div>
-            <div class="dsh-field"><label>Display name</label><strong>Qwen 27B · Kaggle</strong></div>
-            <div class="dsh-field"><label>Base URL</label><strong>https://ВАШ-АДРЕС.trycloudflare.com/v1</strong></div>
-            <div class="dsh-field"><label>API protocol</label><strong>OpenAI Chat Completions</strong></div>
-            <div class="dsh-field"><label>Model ID</label><strong>local</strong></div>
-          </div>
-          <div class="steps-list compact">
-            <div class="step-row"><span>1</span><p>Нажми добавление пользовательского провайдера — <strong>Custom model API</strong>.</p></div>
-            <div class="step-row"><span>2</span><p>Укажи уникальный Provider ID, например <code>local-qwen</code>, и понятное название.</p></div>
-            <div class="step-row"><span>3</span><p>Вставь BASE URL с окончанием <code>/v1</code> и выбери <strong>OpenAI Chat Completions</strong>.</p></div>
-            <div class="step-row"><span>4</span><p>Вставь API KEY и добавь модель с ID <code>local</code>.</p></div>
-            <div class="step-row"><span>5</span><p>Сохрани настройки и выбери добавленную модель в DSH.</p></div>
-          </div>
-          <p class="small-muted">DeepSeek Harness активно развивается, поэтому расположение пунктов меню и формат конфигурации могут измениться. Для новых установок ориентируйся на официальную документацию, а не на старые YAML-примеры.</p>
-        </section>
-
-        <section id="security" class="guide-section">
-          <div class="section-kicker">ОБЯЗАТЕЛЬНО ПРОЧИТАЙ</div>
-          <h2>Безопасность и приватность</h2>
-          <div class="security-hero">
-            <div class="security-shield" aria-hidden="true">
-              <svg viewBox="0 0 96 108" role="presentation"><path d="M48 5 84 19v27c0 25-14 43-36 56C26 89 12 71 12 46V19L48 5Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="m31 51 11 11 24-27" fill="none" stroke="#b8f56a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div><span class="mini-tag">НЕ ПУБЛИКУЙ СЕКРЕТЫ</span><h3>URL + API KEY = доступ к твоей модели</h3><p>Туннель создаёт публичный адрес. Защита зависит от API-ключа, который ты передаёшь клиентам.</p></div>
-          </div>
-          <div class="security-list">
-            <div><span>01</span><p><strong>Создавай уникальный API-ключ.</strong> В основном скрипте он генерируется автоматически. Не заменяй его коротким или легко угадываемым значением.</p></div>
-            <div><span>02</span><p><strong>Не публикуй пару URL и ключ.</strong> Не отправляй их в открытые чаты, не добавляй в README и не коммить в GitHub.</p></div>
-            <div><span>03</span><p><strong>Храни токены отдельно.</strong> Telegram, GitHub и Cloudflare tokens должны быть в переменных окружения или защищённом локальном хранилище.</p></div>
-            <div><span>04</span><p><strong>Выдавай минимальные права.</strong> Не создавай токены с полным доступом, если нужен только просмотр. Для редактирования репозитория потребуются соответствующие права записи.</p></div>
-            <div><span>05</span><p><strong>Осторожно с CLI-агентом.</strong> Команды и операции удаления файлов могут менять систему. Проверяй действия и ограничивай рабочую папку.</p></div>
-            <div><span>06</span><p><strong>Не отправляй конфиденциальные данные.</strong> Запросы проходят через удалённую среду и сторонние сервисы. Не передавай пароли, документы и приватные ключи.</p></div>
-          </div>
-          <div class="warning-panel"><span>!</span><p>Модель с изменёнными механизмами отказа может генерировать неподходящие или ошибочные ответы. Проверяй результат и не используй её вывод как единственный источник важных решений.</p></div>
-        </section>
-
-        <section id="troubleshooting" class="guide-section">
-          <div class="section-kicker">ЕСЛИ ЧТО-ТО НЕ РАБОТАЕТ</div>
-          <h2>Частые проблемы</h2>
-          <div class="troubleshoot">
-            <details open>
-              <summary>Connection error / адрес не отвечает</summary>
-              <p>Проверь, активна ли Kaggle-сессия и работает ли cloudflared. После перезапуска ноутбука создай новый туннель и скопируй новый BASE URL.</p>
-            </details>
-            <details>
-              <summary>401 Invalid API Key</summary>
-              <p>Ключ в клиенте должен в точности совпадать с API KEY из вывода Kaggle. При новом запуске ячейки будет создан новый ключ.</p>
-            </details>
-            <details>
-              <summary>llama-server не запускается</summary>
-              <p>Посмотри последние строки файла <code>/kaggle/working/llama-server.log</code>. Проверь, что выбраны GPU T4 x2, модель скачалась полностью, а сборка завершилась без ошибок.</p>
-            </details>
-            <details>
-              <summary>Cloudflare Tunnel не выдаёт URL</summary>
-              <p>Открой <code>/kaggle/working/cloudflared.log</code>. Проверь сетевой доступ в ноутбуке, а также не завершился ли процесс cloudflared.</p>
-            </details>
-            <details>
-              <summary>Модель отвечает очень медленно</summary>
-              <p>Скорость зависит от нагрузки, параметров контекста, доступности GPU и версии llama.cpp. Значение 11–13 токенов/с — ориентир из исходного материала, а не гарантия.</p>
-            </details>
-            <details>
-              <summary>GPU T4 x2 недоступен в меню</summary>
-              <p>Проверь подтверждение аккаунта, доступный лимит GPU, активные сессии и состояние сервиса. Если Kaggle просит верификацию — используй только официальный способ, предлагаемый на странице аккаунта.</p>
-            </details>
-          </div>
-          <h3>Как остановить сервер</h3>
-          <p>В отдельной ячейке Kaggle можно остановить процессы, запущенные этим ноутбуком:</p>
-          <div class="code-block">
-            <div class="code-toolbar"><span>PYTHON · KAGGLE CELL</span><button class="copy-button" type="button">Копировать</button></div>
-            <pre><code>for name in ("srv_proc", "cf_proc"):
-    proc = globals().get(name)
-    if proc is not None and proc.poll() is None:
-        proc.terminate()
-
-print("Сервер и туннель остановлены, если процессы были запущены этой ячейкой.")</code></pre>
-          </div>
-          <p>После остановки туннеля внешний адрес перестанет работать. Завершай GPU-сессию Kaggle, когда она больше не нужна, чтобы не расходовать доступный лимит.</p>
-        </section>
-
-        <section id="links" class="guide-section links-section">
-          <div class="section-kicker">ПОЛЕЗНЫЕ РЕСУРСЫ</div>
-          <h2>Ссылки на сервисы и документацию</h2>
-          <div class="resource-list">
-            <a href="https://www.kaggle.com/" target="_blank" rel="noreferrer"><span class="resource-icon">K</span><span><strong>Kaggle</strong><small>Ноутбуки и GPU-сессии</small></span><b>↗</b></a>
-            <a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF" target="_blank" rel="noreferrer"><span class="resource-icon">HF</span><span><strong>Qwen 27B · GGUF</strong><small>Модель и варианты квантования</small></span><b>↗</b></a>
-            <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noreferrer"><span class="resource-icon">⌘</span><span><strong>llama.cpp</strong><small>Сервер и локальный инференс</small></span><b>↗</b></a>
-            <a href="https://github.com/cloudflare/cloudflared" target="_blank" rel="noreferrer"><span class="resource-icon">CF</span><span><strong>Cloudflare Tunnel</strong><small>Исходный код туннеля</small></span><b>↗</b></a>
-            <a href="https://deepseek-harness.github.io/deepseek-harness/en/guide/providers" target="_blank" rel="noreferrer"><span class="resource-icon">DS</span><span><strong>DeepSeek Harness</strong><small>Настройка пользовательских API</small></span><b>↗</b></a>
-            <a href="https://t.me/BotFather" target="_blank" rel="noreferrer"><span class="resource-icon">TG</span><span><strong>Telegram BotFather</strong><small>Создание Telegram-бота</small></span><b>↗</b></a>
-            <a href="https://github.com/settings/tokens" target="_blank" rel="noreferrer"><span class="resource-icon">GH</span><span><strong>GitHub Tokens</strong><small>Настройки токенов доступа</small></span><b>↗</b></a>
-            <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noreferrer"><span class="resource-icon">CF</span><span><strong>Cloudflare API Tokens</strong><small>Создание API-токенов</small></span><b>↗</b></a>
-          </div>
-        </section>
-
-        <footer class="article-footer">
-          <div class="footer-mark">Q</div>
-          <div><strong>QWENLAB</strong><p>Независимый пользовательский гайд. Не связан с Kaggle, Hugging Face, Cloudflare или DeepSeek. Возможности, квоты и интерфейсы сервисов могут меняться.</p></div>
-          <a href="#top">Наверх ↑</a>
-        </footer>
-      </article>
     </div>
-  </main>
-  <script src="script.js"></script>
+    <div class="mobile-nav"><a href="index.html" aria-current="page">Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" >Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" >FAQ</a></div>
+  </header>
+  
+  <main id="main">
+<section class="home-hero page-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> НЕОФИЦИАЛЬНОЕ РУКОВОДСТВО / 2026</div>
+    <h1>Qwen 27B.<br><span class="hero-muted">Запуск в облаке.</span></h1>
+    <p class="hero-description">Подними OpenAI-совместимый API на двух NVIDIA T4 в Kaggle и подключи к нему Telegram-бота или собственные инструменты.</p>
+    <div class="hero-cta"><a class="button button-dark" data-glass="button" href="guide.html">Начать гайд <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><a class="button button-outline" data-glass="button" href="#requirements">Смотреть требования</a></div>
+    <div class="hero-footnote"><span class="footnote-marker"></span><span>Нужен аккаунт Kaggle. Модель работает в облачной сессии, а не на твоём компьютере.</span></div>
+  </div>
+  <div class="hero-aside">
+    <div class="hero-spec-top"><span>МОДЕЛЬ / QWEN 27B</span><span>GGUF · Q4</span></div>
+    <div class="gpu-visual" aria-label="Схема двух видеокарт NVIDIA T4">
+      <div class="gpu-line gpu-line-a"></div><div class="gpu-line gpu-line-b"></div>
+      <div class="gpu-unit gpu-unit-a"><span>GPU 01</span><strong>T4</strong><small>16 GB VRAM</small></div>
+      <div class="gpu-unit gpu-unit-b"><span>GPU 02</span><strong>T4</strong><small>16 GB VRAM</small></div>
+      <div class="gpu-join"><span>LLAMA.CPP</span></div>
+    </div>
+    <div class="hero-spec-bottom"><span>ДВЕ T4 / РАСПРЕДЕЛЕНИЕ СЛОЁВ</span><span>17,4 GB</span></div>
+  </div>
+</section>
+<section class="page-wrap quick-facts" id="requirements">
+  <div class="quick-fact"><span>01 / ACCELERATOR</span><strong>GPU T4 ×2</strong><small>Выбрать в настройках Kaggle</small></div>
+  <div class="quick-fact"><span>02 / MODEL FILE</span><strong>17,4 GB</strong><small>UD-Q4_K_XL, GGUF</small></div>
+  <div class="quick-fact"><span>03 / SERVER</span><strong>llama.cpp</strong><small>OpenAI-compatible endpoint</small></div>
+  <div class="quick-fact"><span>04 / ACCESS</span><strong>HTTPS tunnel</strong><small>Временный адрес Cloudflare</small></div>
+</section>
+<section class="page-wrap home-section">
+  <div class="home-section-head"><div><div class="eyebrow">ПОРЯДОК РАБОТЫ</div><h2>От пустого ноутбука<br>до работающего API.</h2></div><a class="inline-link" href="guide.html">Весь гайд <span>↗</span></a></div>
+  <div class="timeline-list">
+    <a class="timeline-row" href="guide.html#account"><span class="timeline-no">01</span><span class="timeline-title">Подготовить Kaggle</span><span class="timeline-detail">Аккаунт, доступ к GPU и проверка</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="guide.html#accelerator"><span class="timeline-no">02</span><span class="timeline-title">Выбрать T4 ×2</span><span class="timeline-detail">Настройки среды и Accelerator</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="guide.html#model"><span class="timeline-no">03</span><span class="timeline-title">Запустить Qwen 27B</span><span class="timeline-detail">Скачать GGUF, собрать llama.cpp</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="connect.html#api"><span class="timeline-no">04</span><span class="timeline-title">Подключить клиентов</span><span class="timeline-detail">Python, Telegram и DeepSeek Harness</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+  </div>
+</section>
+<section class="page-wrap home-section scenarios">
+  <div class="eyebrow">ЧТО МОЖНО ПОДКЛЮЧИТЬ</div><h2>Один endpoint.<br>Разные инструменты.</h2>
+  <div class="scenario-grid">
+    <a href="connect.html#api" class="scenario"><span class="scenario-index">01</span><h3>Python API</h3><p>Отправляй запросы через официальный OpenAI SDK с собственным BASE URL.</p><span class="scenario-bottom">Проверить API <b>↗</b></span></a>
+    <a href="connect.html#telegram" class="scenario"><span class="scenario-index">02</span><h3>Telegram-бот</h3><p>Подключи BotFather-токен и общайся с моделью прямо в Telegram.</p><span class="scenario-bottom">Собрать бота <b>↗</b></span></a>
+    <a href="connect.html#dsh" class="scenario"><span class="scenario-index">03</span><h3>DeepSeek Harness</h3><p>Добавь собственный OpenAI-совместимый провайдер в интерфейс DSH.</p><span class="scenario-bottom">Настроить провайдер <b>↗</b></span></a>
+  </div>
+</section>
+<section class="page-wrap home-quote">
+  <p>Главное ограничение — не мощность твоего ПК, а доступность GPU-сессии Kaggle.</p>
+  <a class="button button-dark" href="guide.html">Перейти к настройке <svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+</section></main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark" href="index.html"><span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span></a>
+      <p>Независимое руководство сообщества. Не связано с Kaggle, Hugging Face, Cloudflare или DeepSeek.</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="guide.html">Гайд</a>
+        <a href="connect.html">Подключение</a>
+        <a href="privacy.html">Конфиденциальность</a>
+        <a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Qwen Guide</span><span>Сделано для понятной настройки.</span><a href="#main">Наверх ↑</a></div>
+  </footer>
+  <div class="mobile-sticky-cta" data-glass="panel">
+    <a href="guide.html">Продолжить чтение</a><a href="#main" aria-label="Наверх">↑</a>
+  </div>
+  <aside class="consent-banner" data-consent hidden>
+    <div><strong>Конфиденциальность важна</strong><p>Необходимое локальное хранилище запоминает тему и выбор cookies. Аналитика отключена, пока ты её не разрешишь.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept">Разрешить аналитику</button>
+      <button type="button" class="consent-settings">Настроить</button>
+      <button type="button" class="consent-necessary">Только необходимые</button>
+    </div>
+  </aside>
+  <dialog class="consent-dialog" data-consent-dialog>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Закрыть">×</button>
+      <span class="eyebrow">КОНФИДЕНЦИАЛЬНОСТЬ</span>
+      <h2>Настройки аналитики</h2><p>Дополнительная аналитика GA4 загружается только после согласия и при наличии Measurement ID.</p>
+      <label class="consent-option"><span><strong>Google Analytics 4</strong><small>Обезличенная статистика использования, если подключена.</small></span><input type="checkbox" data-analytics-toggle></label>
+      <button class="button button-dark" type="button" data-save-consent>Сохранить настройки</button>
+    </form>
+  </dialog>
 </body>
 </html>
