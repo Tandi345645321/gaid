@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#181818"/><stop offset="1" stop-color="#060606"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="1000" cy="90" r="420" fill="url(#glow)"/>
+<rect x="72" y="68" width="42" height="42" rx="9" fill="none" stroke="#f5f5f5" stroke-opacity=".6"/>
+<text x="93" y="98" font-family="Arial,sans-serif" font-size="24" font-weight="600" fill="#f5f5f5" text-anchor="middle">Q</text>
+<text x="132" y="96" font-family="Arial,sans-serif" font-size="19" letter-spacing="4" fill="#f5f5f5">QWEN GUIDE</text>
+<text x="72" y="300" font-family="Arial,sans-serif" font-size="94" font-weight="500" letter-spacing="-5" fill="#f5f5f5">Qwen 27B.</text>
+<text x="72" y="405" font-family="Arial,sans-serif" font-size="94" font-weight="500" letter-spacing="-5" fill="#777">Run it in the cloud.</text>
+<text x="76" y="485" font-family="Arial,sans-serif" font-size="23" fill="#b3b3b3">Kaggle · NVIDIA T4 ×2 · OpenAI-compatible API</text>
+<path d="M72 548H1128" stroke="#f5f5f5" stroke-opacity=".2"/>
+<text x="72" y="585" font-family="Arial,sans-serif" font-size="15" letter-spacing="3" fill="#777">INDEPENDENT TECHNICAL GUIDE</text>
+</svg>
