@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060606">
+  <meta name="description" content="Ответы на вопросы о запуске Qwen 27B на Kaggle: проверка аккаунта, выбор GPU T4 ×2, временный URL Cloudflare и ограничения сессии.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>FAQ по запуску Qwen 27B на Kaggle — Qwen Guide</title>
+  <link rel="canonical" href="https://tandi345645321.github.io/gaid/faq.html">
+  <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/faq.html">
+  <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://tandi345645321.github.io/gaid/faq.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Qwen Guide">
+  <meta property="og:title" content="FAQ по запуску Qwen 27B на Kaggle — Qwen Guide">
+  <meta property="og:description" content="Ответы на вопросы о запуске Qwen 27B на Kaggle: проверка аккаунта, выбор GPU T4 ×2, временный URL Cloudflare и ограничения сессии.">
+  <meta property="og:url" content="https://tandi345645321.github.io/gaid/faq.html">
+  <meta property="og:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ по запуску Qwen 27B на Kaggle — Qwen Guide">
+  <meta name="twitter:description" content="Ответы на вопросы о запуске Qwen 27B на Kaggle: проверка аккаунта, выбор GPU T4 ×2, временный URL Cloudflare и ограничения сессии.">
+  <meta name="twitter:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qwen-guide-theme");
+        const preferred = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="./styles.css" as="style">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://tandi345645321.github.io/gaid/"},{"@type":"ListItem","position":2,"name":"FAQ"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Нужен ли мощный компьютер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Модель работает в облачной сессии Kaggle. На локальном компьютере нужны браузер и, для примеров, Python 3.10 или новее."}},{"@type":"Question","name":"Почему обязательно GPU T4 ×2?","acceptedAnswer":{"@type":"Answer","text":"Именно под эту конфигурацию написан сценарий из руководства. P100 не является прямой заменой для приведённого набора параметров."}},{"@type":"Question","name":"Нужен ли паспорт для проверки лица?","acceptedAnswer":{"@type":"Answer","text":"Для описанного способа подтверждения по лицу паспорт не нужен. Сам Kaggle может показывать другие проверки, например отдельное подтверждение телефона."}},{"@type":"Question","name":"Почему перестал работать URL?","acceptedAnswer":{"@type":"Answer","text":"Cloudflare Quick Tunnel выдаёт временный адрес. При остановке процесса или перезапуске сессии нужно получить новый URL и обновить его во всех клиентах."}},{"@type":"Question","name":"Можно ли оставить модель работать постоянно?","acceptedAnswer":{"@type":"Answer","text":"Этот гайд рассчитан на временную Kaggle-сессию. Непрерывная работа не гарантируется: действуют лимиты платформы и время жизни сессии."}}]}</script>
+  <script defer src="./assets/liquid-glass.min.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body data-glass-source="#glass-wallpaper">
+  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" data-glass="panel">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Qwen Guide — Главная">
+        <span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span>
+      </a>
+      <nav class="primary-nav" data-glass="tabs" aria-label="Главная навигация"><a href="index.html" >Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" >Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" aria-current="page">FAQ</a></nav>
+      <div class="header-actions">
+        <a class="icon-link search-link" href="search.html" aria-label="Поиск" title="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        <a class="language-switch" data-glass="button" href="en/faq.html" aria-label="Switch to English">RU</a>
+        <button class="icon-link theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="mobile-menu" type="button" aria-expanded="false" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html" >Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" >Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" aria-current="page">FAQ</a></div>
+  </header>
+  <nav class="breadcrumbs" aria-label="breadcrumb"><a href="index.html">Главная</a><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><span>FAQ по запуску Qwen 27B на Kaggle</span></nav>
+  <main id="main"><div class="page-wrap narrow-page"><div class="eyebrow">СПРАВКА</div><h1>Частые<br>вопросы.</h1><p class="article-lead">Короткие ответы на вопросы о доступе к GPU, работе API и временных сессиях.</p><div class="faq-list"><details class="faq-item" open><summary><span>01</span>Нужен ли мощный компьютер?<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></summary><p>Нет. Модель работает в облачной сессии Kaggle. На локальном компьютере нужны браузер и, для примеров, Python 3.10 или новее.</p></details><details class="faq-item"><summary><span>02</span>Почему обязательно GPU T4 ×2?<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></summary><p>Именно под эту конфигурацию написан сценарий из руководства. P100 не является прямой заменой для приведённого набора параметров.</p></details><details class="faq-item"><summary><span>03</span>Нужен ли паспорт для проверки лица?<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></summary><p>Для описанного способа подтверждения по лицу паспорт не нужен. Сам Kaggle может показывать другие проверки, например отдельное подтверждение телефона.</p></details><details class="faq-item"><summary><span>04</span>Почему перестал работать URL?<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></summary><p>Cloudflare Quick Tunnel выдаёт временный адрес. При остановке процесса или перезапуске сессии нужно получить новый URL и обновить его во всех клиентах.</p></details><details class="faq-item"><summary><span>05</span>Можно ли оставить модель работать постоянно?<svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></summary><p>Этот гайд рассчитан на временную Kaggle-сессию. Непрерывная работа не гарантируется: действуют лимиты платформы и время жизни сессии.</p></details></div><div class="article-next"><span>НЕ НАШЁЛ ОТВЕТ?</span><a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer"><strong>Сообщи об ошибке в GitHub</strong><span>Открыть раздел Issues ↗</span></a></div></div></main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark" href="index.html"><span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span></a>
+      <p>Независимое руководство сообщества. Не связано с Kaggle, Hugging Face, Cloudflare или DeepSeek.</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="guide.html">Гайд</a>
+        <a href="connect.html">Подключение</a>
+        <a href="privacy.html">Конфиденциальность</a>
+        <a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Qwen Guide</span><span>Сделано для понятной настройки.</span><a href="#main">Наверх ↑</a></div>
+  </footer>
+  <div class="mobile-sticky-cta" data-glass="panel">
+    <a href="guide.html">Продолжить чтение</a><a href="#main" aria-label="Наверх">↑</a>
+  </div>
+  <aside class="consent-banner" data-consent hidden>
+    <div><strong>Конфиденциальность важна</strong><p>Необходимое локальное хранилище запоминает тему и выбор cookies. Аналитика отключена, пока ты её не разрешишь.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept">Разрешить аналитику</button>
+      <button type="button" class="consent-settings">Настроить</button>
+      <button type="button" class="consent-necessary">Только необходимые</button>
+    </div>
+  </aside>
+  <dialog class="consent-dialog" data-consent-dialog>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Закрыть">×</button>
+      <span class="eyebrow">КОНФИДЕНЦИАЛЬНОСТЬ</span>
+      <h2>Настройки аналитики</h2><p>Дополнительная аналитика GA4 загружается только после согласия и при наличии Measurement ID.</p>
+      <label class="consent-option"><span><strong>Google Analytics 4</strong><small>Обезличенная статистика использования, если подключена.</small></span><input type="checkbox" data-analytics-toggle></label>
+      <button class="button button-dark" type="button" data-save-consent>Сохранить настройки</button>
+    </form>
+  </dialog>
+</body>
+</html>
