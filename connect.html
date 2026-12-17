@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060606">
+  <meta name="description" content="Подключи Qwen 27B к Python, Telegram-боту и DeepSeek Harness через OpenAI-совместимый endpoint. Готовые примеры кода и настройки.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Подключение Qwen API, Telegram и DSH — Qwen Guide</title>
+  <link rel="canonical" href="https://tandi345645321.github.io/gaid/connect.html">
+  <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/connect.html">
+  <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/connect.html">
+  <link rel="alternate" hreflang="x-default" href="https://tandi345645321.github.io/gaid/connect.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.svg">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Qwen Guide">
+  <meta property="og:title" content="Подключение Qwen API, Telegram и DSH — Qwen Guide">
+  <meta property="og:description" content="Подключи Qwen 27B к Python, Telegram-боту и DeepSeek Harness через OpenAI-совместимый endpoint. Готовые примеры кода и настройки.">
+  <meta property="og:url" content="https://tandi345645321.github.io/gaid/connect.html">
+  <meta property="og:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Подключение Qwen API, Telegram и DSH — Qwen Guide">
+  <meta name="twitter:description" content="Подключи Qwen 27B к Python, Telegram-боту и DeepSeek Harness через OpenAI-совместимый endpoint. Готовые примеры кода и настройки.">
+  <meta name="twitter:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qwen-guide-theme");
+        const preferred = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="./styles.css" as="style">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://tandi345645321.github.io/gaid/"},{"@type":"ListItem","position":2,"name":"Подключение"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Подключение клиентов к Qwen API","description":"Python, Telegram Bot API и DeepSeek Harness через OpenAI-compatible endpoint.","inLanguage":"ru","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Qwen Guide"},"publisher":{"@type":"Organization","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/"},"mainEntityOfPage":"https://tandi345645321.github.io/gaid/connect.html"}</script>
+  <script defer src="./assets/liquid-glass.min.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body data-glass-source="#glass-wallpaper">
+  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header" data-glass="panel">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Qwen Guide — Главная">
+        <span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span>
+      </a>
+      <nav class="primary-nav" data-glass="tabs" aria-label="Главная навигация"><a href="index.html" >Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" aria-current="page">Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" >FAQ</a></nav>
+      <div class="header-actions">
+        <a class="icon-link search-link" href="search.html" aria-label="Поиск" title="Поиск">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        <a class="language-switch" data-glass="button" href="en/connect.html" aria-label="Switch to English">RU</a>
+        <button class="icon-link theme-toggle" type="button" aria-label="Сменить тему" title="Сменить тему">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="mobile-menu" type="button" aria-expanded="false" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html" >Главная</a><a href="guide.html" >Гайд</a><a href="connect.html" aria-current="page">Подключение</a><a href="security.html" >Безопасность</a><a href="faq.html" >FAQ</a></div>
+  </header>
+  <nav class="breadcrumbs" aria-label="breadcrumb"><a href="index.html">Главная</a><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><span>Подключение Qwen API, Telegram и DSH</span></nav>
+  <main id="main">
+<div class="docs-layout page-wrap">
+  <aside class="docs-aside"><div class="aside-title">В ЭТОМ РАЗДЕЛЕ</div><a href="#api">01 Проверка API</a><a href="#telegram">02 Telegram-бот</a><a href="#cli">03 CLI-агент</a><a href="#dsh">04 DeepSeek Harness</a><div class="aside-note"><span>ENDPOINT</span><strong>/v1</strong><small>OpenAI Chat Completions</small></div></aside>
+  <article class="docs-article">
+    <div class="eyebrow">РУКОВОДСТВО / 02</div><h1>Подключение<br>клиентов.</h1><p class="article-lead">После запуска модели используй один BASE URL и API KEY для Python, Telegram-бота и совместимых приложений.</p>
+    <section class="doc-section" id="api"><div class="section-label"><span>api</span><h2>Проверка OpenAI API</h2></div><p>На компьютере установи библиотеки:</p><div class="code-window" id="code-python-install">
+  <div class="code-head"><span class="code-kind">WINDOWS / POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>py -m pip install -U openai httpx requests</code></pre>
+</div><p>Сохрани адрес и ключ в переменных окружения текущей консоли:</p><div class="code-window" id="code-env-vars">
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>$env:LLM_BASE_URL="https://ВАШ-АДРЕС.trycloudflare.com/v1"
+$env:LLM_API_KEY="ВАШ_СГЕНЕРИРОВАННЫЙ_API_KEY"</code></pre>
+</div><p>Создай файл <code>test_api.py</code>:</p><div class="code-window" id="code-api-test">
+  <div class="code-head"><span class="code-kind">PYTHON / test_api.py</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
+    timeout=300.0,
+)
+
+response = client.chat.completions.create(
+    model="local",
+    messages=[
+        {"role": "user", "content": "Привет! Кратко представься."}
+    ],
+    max_tokens=128,
+)
+
+print(response.choices[0].message.content)</code></pre>
+</div><p>Запусти его командой <code>py test_api.py</code>. Если модель вернула текст, API доступен.</p></section>
+    <section class="doc-section" id="telegram"><div class="section-label"><span>telegram</span><h2>Telegram-бот</h2></div><p>Создай бота через <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">официальный BotFather</a> и скопируй токен. Установи зависимости:</p><div class="code-window" id="code-bot-install">
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>py -m pip install -U pyTelegramBotAPI openai httpx</code></pre>
+</div><p>В той же консоли задай три переменные, используя свои значения:</p><div class="code-window" id="code-bot-env">
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>$env:TELEGRAM_BOT_TOKEN="ТОКЕН_ОТ_BOTFATHER"
+$env:LLM_BASE_URL="https://ВАШ-АДРЕС.trycloudflare.com/v1"
+$env:LLM_API_KEY="ВАШ_API_KEY"</code></pre>
+</div><p>Сохрани этот код в <code>bot.py</code>:</p><div class="code-window" id="code-telegram-bot">
+  <div class="code-head"><span class="code-kind">PYTHON / bot.py</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>import os
+import telebot
+import httpx
+
+from openai import OpenAI
+from telebot.types import Message
+
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+BASE_URL = os.environ["LLM_BASE_URL"]
+API_KEY = os.environ["LLM_API_KEY"]
+
+bot = telebot.TeleBot(BOT_TOKEN)
+client = OpenAI(
+    base_url=BASE_URL,
+    api_key=API_KEY,
+    timeout=300.0,
+    max_retries=0,
+    http_client=httpx.Client(
+        timeout=300.0,
+        trust_env=False,
+    ),
+)
+
+history = {}
+system_prompts = {}
+MAX_HISTORY = 16
+MAX_TOKENS = 2048
+
+
+def messages_for(chat_id):
+    messages = []
+    prompt = system_prompts.get(chat_id)
+
+    if prompt:
+        messages.append({
+            "role": "system",
+            "content": prompt,
+        })
+
+    messages.extend(history.get(chat_id, []))
+    return messages
+
+
+def split_text(text, limit=3900):
+    return [
+        text[i:i + limit]
+        for i in range(0, len(text), limit)
+    ]
+
+
+@bot.message_handler(commands=["start"])
+def start(message: Message):
+    bot.reply_to(
+        message,
+        "Бот запущен. Отправь текстовый запрос.\n"
+        "/reset — очистить историю.\n"
+        "/sys текст — задать инструкцию.\n"
+        "/sys — сбросить инструкцию.",
+    )
+
+
+@bot.message_handler(commands=["reset"])
+def reset(message: Message):
+    history[message.chat.id] = []
+    bot.reply_to(message, "История очищена.")
+
+
+@bot.message_handler(commands=["sys"])
+def set_prompt(message: Message):
+    chat_id = message.chat.id
+    prompt = message.text[len("/sys"):].strip()
+
+    if not prompt:
+        system_prompts.pop(chat_id, None)
+        bot.reply_to(message, "Системная инструкция сброшена.")
+        return
+
+    system_prompts[chat_id] = prompt
+    bot.reply_to(message, "Системная инструкция установлена.")
+
+
+@bot.message_handler(
+    content_types=["text"],
+    func=lambda message: True,
+)
+def reply(message: Message):
+    chat_id = message.chat.id
+    user_text = message.text.strip()
+
+    if not user_text:
+        return
+
+    chat_history = history.setdefault(chat_id, [])
+    chat_history.append({
+        "role": "user",
+        "content": user_text,
+    })
+
+    if len(chat_history) &gt; MAX_HISTORY:
+        history[chat_id] = chat_history[-MAX_HISTORY:]
+
+    bot.send_chat_action(chat_id, "typing")
+
+    try:
+        response = client.chat.completions.create(
+            model="local",
+            messages=messages_for(chat_id),
+            max_tokens=MAX_TOKENS,
+            temperature=0.7,
+        )
+
+        answer = response.choices[0].message.content or "Пустой ответ."
+        history[chat_id].append({
+            "role": "assistant",
+            "content": answer,
+        })
+
+        for part in split_text(answer):
+            bot.send_message(chat_id, part)
+
+    except Exception as error:
+        print("API error:", type(error).__name__, str(error))
+        bot.send_message(
+            chat_id,
+            "Не удалось получить ответ. Проверь API и логи на компьютере.",
+        )
+
+
+if __name__ == "__main__":
+    print("Telegram-бот запущен.")
+    bot.infinity_polling(
+        timeout=30,
+        long_polling_timeout=20,
+    )</code></pre>
+</div><p>Запусти бота:</p><div class="code-window" id="code-bot-run">
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>py bot.py</code></pre>
+</div><div class="note"><strong>Ограничения примера.</strong> История хранится в оперативной памяти и сбрасывается при перезапуске процесса. Этот пример обрабатывает текстовые сообщения; фото, документы и голос здесь не реализованы.</div></section>
+    <section class="doc-section" id="cli"><div class="section-label"><span>cli</span><h2>Локальный CLI-агент</h2></div><p>В исходном материале упоминается отдельный файл <code>visual.py</code> с терминальным интерфейсом и инструментами для чтения/создания файлов, запуска команд Windows, а также работы с GitHub и Cloudflare API.</p><div class="note"><strong>Файл не был приложен к исходному материалу.</strong> Поэтому я не добавляю несуществующую ссылку на скачивание и не утверждаю, что код проверен. Перед запуском агента с доступом к командам и файлам изучи его исходники и ограничь рабочую папку.</div><p>В описании указаны команды <code>url</code>, <code>ping</code>, <code>chat</code>, <code>hist</code>, <code>help</code>, <code>info</code>, <code>clear</code> и <code>exit</code>.</p></section>
+    <section class="doc-section" id="dsh"><div class="section-label"><span>dsh</span><h2>DeepSeek Harness</h2></div><p>Запусти веб-интерфейс:</p><div class="code-window" id="code-dsh-launch">
+  <div class="code-head"><span class="code-kind">TERMINAL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>npx @deepseek-ai/dsh web</code></pre>
+</div><p>После запуска открой локальный адрес, который покажет терминал. В <strong>Settings → Models</strong> добавь пользовательский провайдер <strong>Custom model API</strong>.</p><dl class="definition-list"><div><dt>Provider ID</dt><dd><code>local-qwen</code></dd></div><div><dt>Display name</dt><dd>Qwen 27B / Kaggle</dd></div><div><dt>Base URL</dt><dd>Твой адрес с окончанием <code>/v1</code></dd></div><div><dt>API protocol</dt><dd>OpenAI Chat Completions</dd></div><div><dt>API key</dt><dd>Ключ из Kaggle</dd></div><div><dt>Model ID</dt><dd><code>local</code></dd></div></dl><p>Сохрани настройки и выбери новую модель. Сверяйся с <a href="https://deepseek-harness.github.io/deepseek-harness/en/guide/providers" target="_blank" rel="noopener noreferrer">официальной документацией DSH ↗</a>: меню может меняться.</p></section>
+    <div class="article-next"><span>СЛЕДУЮЩИЙ РАЗДЕЛ</span><a href="security.html"><strong>Безопасность</strong><span>Хранение API-ключей и токенов ↗</span></a></div>
+  </article>
+</div></main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark" href="index.html"><span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span></a>
+      <p>Независимое руководство сообщества. Не связано с Kaggle, Hugging Face, Cloudflare или DeepSeek.</p>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="guide.html">Гайд</a>
+        <a href="connect.html">Подключение</a>
+        <a href="privacy.html">Конфиденциальность</a>
+        <a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Qwen Guide</span><span>Сделано для понятной настройки.</span><a href="#main">Наверх ↑</a></div>
+  </footer>
+  <div class="mobile-sticky-cta" data-glass="panel">
+    <a href="guide.html">Продолжить чтение</a><a href="#main" aria-label="Наверх">↑</a>
+  </div>
+  <aside class="consent-banner" data-consent hidden>
+    <div><strong>Конфиденциальность важна</strong><p>Необходимое локальное хранилище запоминает тему и выбор cookies. Аналитика отключена, пока ты её не разрешишь.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept">Разрешить аналитику</button>
+      <button type="button" class="consent-settings">Настроить</button>
+      <button type="button" class="consent-necessary">Только необходимые</button>
+    </div>
+  </aside>
+  <dialog class="consent-dialog" data-consent-dialog>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Закрыть">×</button>
+      <span class="eyebrow">КОНФИДЕНЦИАЛЬНОСТЬ</span>
+      <h2>Настройки аналитики</h2><p>Дополнительная аналитика GA4 загружается только после согласия и при наличии Measurement ID.</p>
+      <label class="consent-option"><span><strong>Google Analytics 4</strong><small>Обезличенная статистика использования, если подключена.</small></span><input type="checkbox" data-analytics-toggle></label>
+      <button class="button button-dark" type="button" data-save-consent>Сохранить настройки</button>
+    </form>
+  </dialog>
+</body>
+</html>
