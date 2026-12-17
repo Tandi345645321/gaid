@@ -5,7 +5,7 @@
   const THEME_KEY = "qwen-guide-theme";
   const $ = (s,r=document)=>r.querySelector(s);
   const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-  const isEnglish = document.documentElement.lang === "en";
+  const isEnglish = document.documentElement.lang === "en" || location.pathname.includes("/en/");
   const labels = isEnglish ? {copy:"Copy",done:"Copied",fail:"Could not copy"} : {copy:"Копировать",done:"Скопировано",fail:"Не удалось"};
 
   window.dataLayer = window.dataLayer || [];
