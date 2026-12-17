@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060606">
+  <meta name="description" content="A practical guide to running Qwen 27B on two NVIDIA T4 GPUs in Kaggle. Configure GPU access, launch an OpenAI API and connect Telegram.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Qwen Guide — Run Qwen 27B on Kaggle and Connect an API</title>
+  <link rel="canonical" href="https://tandi345645321.github.io/gaid/en/index.html">
+  <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/index.html">
+  <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://tandi345645321.github.io/gaid/index.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.svg">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Qwen Guide">
+  <meta property="og:title" content="Qwen Guide — Run Qwen 27B on Kaggle and Connect an API">
+  <meta property="og:description" content="A practical guide to running Qwen 27B on two NVIDIA T4 GPUs in Kaggle. Configure GPU access, launch an OpenAI API and connect Telegram.">
+  <meta property="og:url" content="https://tandi345645321.github.io/gaid/en/index.html">
+  <meta property="og:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qwen Guide — Run Qwen 27B on Kaggle and Connect an API">
+  <meta name="twitter:description" content="A practical guide to running Qwen 27B on two NVIDIA T4 GPUs in Kaggle. Configure GPU access, launch an OpenAI API and connect Telegram.">
+  <meta name="twitter:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qwen-guide-theme");
+        const preferred = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="../styles.css" as="style">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/","logo":"https://tandi345645321.github.io/gaid/favicon.svg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":"https://tandi345645321.github.io/gaid/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script defer src="../assets/liquid-glass.min.js"></script>
+  <script defer src="../script.js"></script>
+</head>
+<body data-glass-source="#glass-wallpaper">
+  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-glass="panel">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Qwen Guide — Home">
+        <span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span>
+      </a>
+      <nav class="primary-nav" data-glass="tabs" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="guide.html" >Guide</a><a href="connect.html" >Connect</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a></nav>
+      <div class="header-actions">
+        <a class="icon-link search-link" href="search.html" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        <a class="language-switch" data-glass="button" href="../index.html" aria-label="Switch to Russian">EN</a>
+        <button class="icon-link theme-toggle" type="button" aria-label="Change appearance" title="Change appearance">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="mobile-menu" type="button" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html" aria-current="page">Home</a><a href="guide.html" >Guide</a><a href="connect.html" >Connect</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a></div>
+  </header>
+  
+  <main id="main">
+<section class="home-hero page-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT GUIDE / 2026</div>
+    <h1>Qwen 27B.<br><span class="hero-muted">Run it in the cloud.</span></h1>
+    <p class="hero-description">Launch an OpenAI-compatible API on two NVIDIA T4 GPUs in Kaggle, then connect a Telegram bot or your own tools.</p>
+    <div class="hero-cta"><a class="button button-dark" data-glass="button" href="guide.html">Start the guide <svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><a class="button button-outline" data-glass="button" href="#requirements">View requirements</a></div>
+    <div class="hero-footnote"><span class="footnote-marker"></span><span>A Kaggle account is required. The model runs in a cloud session, not on your computer.</span></div>
+  </div>
+  <div class="hero-aside">
+    <div class="hero-spec-top"><span>MODEL / QWEN 27B</span><span>GGUF · Q4</span></div>
+    <div class="gpu-visual" aria-label="Diagram of two NVIDIA T4 GPUs">
+      <div class="gpu-line gpu-line-a"></div><div class="gpu-line gpu-line-b"></div>
+      <div class="gpu-unit gpu-unit-a"><span>GPU 01</span><strong>T4</strong><small>16 GB VRAM</small></div>
+      <div class="gpu-unit gpu-unit-b"><span>GPU 02</span><strong>T4</strong><small>16 GB VRAM</small></div>
+      <div class="gpu-join"><span>LLAMA.CPP</span></div>
+    </div>
+    <div class="hero-spec-bottom"><span>TWO T4 / LAYER SPLIT</span><span>17.4 GB</span></div>
+  </div>
+</section>
+<section class="page-wrap quick-facts" id="requirements">
+  <div class="quick-fact"><span>01 / ACCELERATOR</span><strong>GPU T4 ×2</strong><small>Select in Kaggle settings</small></div>
+  <div class="quick-fact"><span>02 / MODEL FILE</span><strong>17.4 GB</strong><small>UD-Q4_K_XL, GGUF</small></div>
+  <div class="quick-fact"><span>03 / SERVER</span><strong>llama.cpp</strong><small>OpenAI-compatible endpoint</small></div>
+  <div class="quick-fact"><span>04 / ACCESS</span><strong>HTTPS tunnel</strong><small>Temporary Cloudflare URL</small></div>
+</section>
+<section class="page-wrap home-section">
+  <div class="home-section-head"><div><div class="eyebrow">THE WORKFLOW</div><h2>From an empty notebook<br>to a working API.</h2></div><a class="inline-link" href="guide.html">Full guide <span>↗</span></a></div>
+  <div class="timeline-list">
+    <a class="timeline-row" href="guide.html#account"><span class="timeline-no">01</span><span class="timeline-title">Prepare Kaggle</span><span class="timeline-detail">Account, GPU access and verification</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="guide.html#accelerator"><span class="timeline-no">02</span><span class="timeline-title">Select T4 ×2</span><span class="timeline-detail">Runtime settings and Accelerator</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="guide.html#model"><span class="timeline-no">03</span><span class="timeline-title">Run Qwen 27B</span><span class="timeline-detail">Download GGUF and build llama.cpp</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+    <a class="timeline-row" href="connect.html#api"><span class="timeline-no">04</span><span class="timeline-title">Connect clients</span><span class="timeline-detail">Python, Telegram and DeepSeek Harness</span><svg viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+  </div>
+</section>
+<section class="page-wrap home-section scenarios">
+  <div class="eyebrow">WHAT YOU CAN CONNECT</div><h2>One endpoint.<br>Different tools.</h2>
+  <div class="scenario-grid">
+    <a href="connect.html#api" class="scenario"><span class="scenario-index">01</span><h3>Python API</h3><p>Send requests with the official OpenAI SDK and your own BASE URL.</p><span class="scenario-bottom">Test the API <b>↗</b></span></a>
+    <a href="connect.html#telegram" class="scenario"><span class="scenario-index">02</span><h3>Telegram bot</h3><p>Connect a BotFather token and chat with the model in Telegram.</p><span class="scenario-bottom">Build the bot <b>↗</b></span></a>
+    <a href="connect.html#dsh" class="scenario"><span class="scenario-index">03</span><h3>DeepSeek Harness</h3><p>Add a custom OpenAI-compatible provider to the DSH interface.</p><span class="scenario-bottom">Configure provider <b>↗</b></span></a>
+  </div>
+</section>
+<section class="page-wrap home-quote">
+  <p>The main constraint is not your PC, but Kaggle GPU session availability.</p>
+  <a class="button button-dark" href="guide.html">Go to setup <svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+</section></main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark" href="index.html"><span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span></a>
+      <p>An independent community guide. Not affiliated with Kaggle, Hugging Face, Cloudflare or DeepSeek.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="guide.html">Guide</a>
+        <a href="connect.html">Connect</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Qwen Guide</span><span>Built for clarity.</span><a href="#main">Back to top ↑</a></div>
+  </footer>
+  <div class="mobile-sticky-cta" data-glass="panel">
+    <a href="guide.html">Continue reading</a><a href="#main" aria-label="Back to top">↑</a>
+  </div>
+  <aside class="consent-banner" data-consent hidden>
+    <div><strong>Your privacy matters</strong><p>Essential browser storage keeps your theme and consent choice. Optional analytics are off until you allow them.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept">Allow analytics</button>
+      <button type="button" class="consent-settings">Configure</button>
+      <button type="button" class="consent-necessary">Essential only</button>
+    </div>
+  </aside>
+  <dialog class="consent-dialog" data-consent-dialog>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <span class="eyebrow">PRIVACY</span>
+      <h2>Analytics preferences</h2><p>Optional GA4 analytics only loads after consent and when a measurement ID is configured.</p>
+      <label class="consent-option"><span><strong>Google Analytics 4</strong><small>Anonymous usage statistics, if configured.</small></span><input type="checkbox" data-analytics-toggle></label>
+      <button class="button button-dark" type="button" data-save-consent>Save preferences</button>
+    </form>
+  </dialog>
+</body>
+</html>
