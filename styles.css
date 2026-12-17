@@ -167,7 +167,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inhe
 
 /* Homepage refinement: real Kaggle UI instead of decorative GPU artwork. */
 .glass-wallpaper{
- position:fixed;top:0;right:0;left:auto;width:min(78vw,1120px);height:560px;
+ position:fixed;top:0;right:0;bottom:auto;left:auto;width:min(78vw,1120px);height:560px;
  object-fit:cover;object-position:70% 22%;opacity:.13;
  filter:grayscale(1) brightness(.42) contrast(1.04);
  z-index:-2;pointer-events:none;
