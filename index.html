@@ -49,7 +49,7 @@
   <script defer src="./script.js"></script>
 </head>
 <body data-glass-source="#glass-wallpaper">
-  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <img class="glass-wallpaper" id="glass-wallpaper" src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="" aria-hidden="true" loading="eager" crossorigin="anonymous" width="453" height="444">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header" data-glass="panel">
     <div class="header-inner">
@@ -77,21 +77,23 @@
   <main id="main">
 <section class="home-hero page-wrap">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="eyebrow-line"></span> НЕОФИЦИАЛЬНОЕ РУКОВОДСТВО / 2026</div>
-    <h1>Qwen 27B.<br><span class="hero-muted">Запуск в облаке.</span></h1>
-    <p class="hero-description">Подними OpenAI-совместимый API на двух NVIDIA T4 в Kaggle и подключи к нему Telegram-бота или собственные инструменты.</p>
-    <div class="hero-cta"><a class="button button-dark" data-glass="button" href="guide.html">Начать гайд <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><a class="button button-outline" data-glass="button" href="#requirements">Смотреть требования</a></div>
-    <div class="hero-footnote"><span class="footnote-marker"></span><span>Нужен аккаунт Kaggle. Модель работает в облачной сессии, а не на твоём компьютере.</span></div>
-  </div>
-  <div class="hero-aside">
-    <div class="hero-spec-top"><span>МОДЕЛЬ / QWEN 27B</span><span>GGUF · Q4</span></div>
-    <div class="gpu-visual" aria-label="Схема двух видеокарт NVIDIA T4">
-      <div class="gpu-line gpu-line-a"></div><div class="gpu-line gpu-line-b"></div>
-      <div class="gpu-unit gpu-unit-a"><span>GPU 01</span><strong>T4</strong><small>16 GB VRAM</small></div>
-      <div class="gpu-unit gpu-unit-b"><span>GPU 02</span><strong>T4</strong><small>16 GB VRAM</small></div>
-      <div class="gpu-join"><span>LLAMA.CPP</span></div>
+    <h1>Запусти Qwen 27B<br><span class="hero-muted">на двух T4.</span></h1>
+    <p class="hero-description">Пошаговая настройка Kaggle: от выбора видеокарт до собственного OpenAI-совместимого API и подключения Telegram-бота.</p>
+    <div class="hero-cta">
+      <a class="button button-dark" data-glass="button" href="guide.html">Начать гайд <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      <a class="button button-outline" data-glass="button" href="#requirements">Конфигурация <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
     </div>
-    <div class="hero-spec-bottom"><span>ДВЕ T4 / РАСПРЕДЕЛЕНИЕ СЛОЁВ</span><span>17,4 GB</span></div>
+    <p class="hero-footnote"><span class="footnote-marker"></span><span>Модель работает в облачной GPU-сессии Kaggle. Локальная видеокарта не нужна.</span></p>
+  </div>
+  <div class="hero-visual" data-glass-source="#gpu-selection">
+    <figure class="hero-screenshot">
+      <img id="gpu-selection" src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="Настройки ноутбука Kaggle: в меню Accelerator выбран GPU T4 x2" width="453" height="444" loading="eager" crossorigin="anonymous">
+      <figcaption>Настройка среды Kaggle <span>·</span> Accelerator</figcaption>
+    </figure>
+    <div class="glass-selection" data-glass="panel">
+      <span>В ЭТОМ ГАЙДЕ</span>
+      <strong>GPU T4 × 2</strong>
+    </div>
   </div>
 </section>
 <section class="page-wrap quick-facts" id="requirements">
