@@ -252,3 +252,7 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inhe
  .hero-screenshot img{max-height:none}
  .glass-selection{bottom:42px}
 }
+
+/* Keep the photographic source behind the glass controls and the page content above it. */
+.glass-wallpaper{z-index:0}
+.page-wrap,.breadcrumbs,.site-footer{position:relative;z-index:1}
