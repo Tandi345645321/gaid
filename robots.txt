@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /en/thanks.html
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://tandi345645321.github.io/gaid/sitemap.xml
