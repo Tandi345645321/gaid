@@ -77,14 +77,14 @@
   <article class="docs-article">
     <div class="eyebrow">GUIDE / 02</div><h1>Connect<br>your clients.</h1><p class="article-lead">After the model starts, use the same BASE URL and API KEY with Python, a Telegram bot and compatible apps.</p>
     <section class="doc-section" id="api"><div class="section-label"><span>api</span><h2>Test the OpenAI API</h2></div><p>Install the libraries on your computer:</p><div class="code-window" id="code-python-install">
-  <div class="code-head"><span class="code-kind">WINDOWS / POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">WINDOWS / POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>py -m pip install -U openai httpx requests</code></pre>
 </div><p>Store the URL and key in the current terminal session:</p><div class="code-window" id="code-env-vars">
-  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>$env:LLM_BASE_URL="https://ВАШ-АДРЕС.trycloudflare.com/v1"
 $env:LLM_API_KEY="ВАШ_СГЕНЕРИРОВАННЫЙ_API_KEY"</code></pre>
 </div><p>Create <code>test_api.py</code>:</p><div class="code-window" id="code-api-test">
-  <div class="code-head"><span class="code-kind">PYTHON / test_api.py</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">PYTHON / test_api.py</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>import os
 from openai import OpenAI
 
@@ -105,15 +105,15 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)</code></pre>
 </div><p>Run <code>py test_api.py</code>. If the model returns text, the API is reachable.</p></section>
     <section class="doc-section" id="telegram"><div class="section-label"><span>telegram</span><h2>Telegram bot</h2></div><p>Create a bot with the <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">official BotFather</a> and copy its token. Install dependencies:</p><div class="code-window" id="code-bot-install">
-  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>py -m pip install -U pyTelegramBotAPI openai httpx</code></pre>
 </div><p>Set the three variables in the same terminal, using your own values:</p><div class="code-window" id="code-bot-env">
-  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>$env:TELEGRAM_BOT_TOKEN="BOTFATHER_TOKEN"
 $env:LLM_BASE_URL="https://YOUR-ADDRESS.trycloudflare.com/v1"
 $env:LLM_API_KEY="YOUR_API_KEY"</code></pre>
 </div><p>Save this code as <code>bot.py</code>:</p><div class="code-window" id="code-telegram-bot">
-  <div class="code-head"><span class="code-kind">PYTHON / bot.py</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">PYTHON / bot.py</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>import os
 import telebot
 import httpx
@@ -249,12 +249,12 @@ if __name__ == "__main__":
         long_polling_timeout=20,
     )</code></pre>
 </div><p>Start the bot:</p><div class="code-window" id="code-bot-run">
-  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">POWERSHELL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>py bot.py</code></pre>
 </div><div class="note"><strong>Example limitations.</strong> Conversation history lives in process memory and resets on restart. This example handles text messages; images, documents and voice are not implemented.</div></section>
     <section class="doc-section" id="cli"><div class="section-label"><span>cli</span><h2>Local CLI agent</h2></div><p>The source material refers to a separate <code>visual.py</code> file with a terminal interface and tools for reading/creating files, running Windows commands and calling GitHub or Cloudflare APIs.</p><div class="note"><strong>The file was not included in the supplied source.</strong> I am not adding a fake download link or claiming the code was reviewed. Before running an agent with file and command access, inspect its source and restrict its working directory.</div><p>The described commands include <code>url</code>, <code>ping</code>, <code>chat</code>, <code>hist</code>, <code>help</code>, <code>info</code>, <code>clear</code> and <code>exit</code>.</p></section>
     <section class="doc-section" id="dsh"><div class="section-label"><span>dsh</span><h2>DeepSeek Harness</h2></div><p>Start the web interface:</p><div class="code-window" id="code-dsh-launch">
-  <div class="code-head"><span class="code-kind">TERMINAL</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <div class="code-head"><span class="code-kind">TERMINAL</span><button class="copy-code" type="button" data-copy aria-label="Copy code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
   <pre><code>npx @deepseek-ai/dsh web</code></pre>
 </div><p>Open the local address printed in the terminal. Under <strong>Settings → Models</strong>, add a <strong>Custom model API</strong> provider.</p><dl class="definition-list"><div><dt>Provider ID</dt><dd><code>local-qwen</code></dd></div><div><dt>Display name</dt><dd>Qwen 27B / Kaggle</dd></div><div><dt>Base URL</dt><dd>Your URL ending in <code>/v1</code></dd></div><div><dt>API protocol</dt><dd>OpenAI Chat Completions</dd></div><div><dt>API key</dt><dd>The key from Kaggle</dd></div><div><dt>Model ID</dt><dd><code>local</code></dd></div></dl><p>Save the provider and select the model. Check the <a href="https://deepseek-harness.github.io/deepseek-harness/en/guide/providers" target="_blank" rel="noopener noreferrer">official DSH documentation ↗</a> because menu labels may change.</p></section>
     <div class="article-next"><span>NEXT SECTION</span><a href="security.html"><strong>Security</strong><span>Storing API keys and tokens ↗</span></a></div>
