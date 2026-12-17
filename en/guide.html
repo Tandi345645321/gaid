@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060606">
+  <meta name="description" content="Set up Kaggle, check access to GPU T4 ×2, download Qwen 27B and launch llama.cpp with a temporary HTTPS API through Cloudflare Tunnel.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>Run Qwen 27B on Kaggle — Step-by-Step Guide | Qwen Guide</title>
+  <link rel="canonical" href="https://tandi345645321.github.io/gaid/en/guide.html">
+  <link rel="alternate" hreflang="ru" href="https://tandi345645321.github.io/gaid/guide.html">
+  <link rel="alternate" hreflang="en" href="https://tandi345645321.github.io/gaid/en/guide.html">
+  <link rel="alternate" hreflang="x-default" href="https://tandi345645321.github.io/gaid/guide.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.svg">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Qwen Guide">
+  <meta property="og:title" content="Run Qwen 27B on Kaggle — Step-by-Step Guide | Qwen Guide">
+  <meta property="og:description" content="Set up Kaggle, check access to GPU T4 ×2, download Qwen 27B and launch llama.cpp with a temporary HTTPS API through Cloudflare Tunnel.">
+  <meta property="og:url" content="https://tandi345645321.github.io/gaid/en/guide.html">
+  <meta property="og:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Run Qwen 27B on Kaggle — Step-by-Step Guide | Qwen Guide">
+  <meta name="twitter:description" content="Set up Kaggle, check access to GPU T4 ×2, download Qwen 27B and launch llama.cpp with a temporary HTTPS API through Cloudflare Tunnel.">
+  <meta name="twitter:image" content="https://tandi345645321.github.io/gaid/og-image.svg">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("qwen-guide-theme");
+        const preferred = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved || preferred;
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preload" href="../styles.css" as="style">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tandi345645321.github.io/gaid/en/"},{"@type":"ListItem","position":2,"name":"Guide"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Deploy Qwen 27B on Kaggle","description":"Configure two T4 GPUs and launch an OpenAI-compatible API.","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"Qwen Guide"},"publisher":{"@type":"Organization","name":"Qwen Guide","url":"https://tandi345645321.github.io/gaid/"},"mainEntityOfPage":"https://tandi345645321.github.io/gaid/en/guide.html"}</script>
+  <script defer src="../assets/liquid-glass.min.js"></script>
+  <script defer src="../script.js"></script>
+</head>
+<body data-glass-source="#glass-wallpaper">
+  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-glass="panel">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Qwen Guide — Home">
+        <span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span>
+      </a>
+      <nav class="primary-nav" data-glass="tabs" aria-label="Main navigation"><a href="index.html" >Home</a><a href="guide.html" aria-current="page">Guide</a><a href="connect.html" >Connect</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a></nav>
+      <div class="header-actions">
+        <a class="icon-link search-link" href="search.html" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </a>
+        <a class="language-switch" data-glass="button" href="../guide.html" aria-label="Switch to Russian">EN</a>
+        <button class="icon-link theme-toggle" type="button" aria-label="Change appearance" title="Change appearance">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="mobile-menu" type="button" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html" >Home</a><a href="guide.html" aria-current="page">Guide</a><a href="connect.html" >Connect</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a></div>
+  </header>
+  <nav class="breadcrumbs" aria-label="breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><span>Run Qwen 27B on Kaggle</span></nav>
+  <main id="main">
+<div class="docs-layout page-wrap">
+  <aside class="docs-aside"><div class="aside-title">IN THIS SECTION</div><a href="#account">01 Kaggle account</a><a href="#verification">Identity check</a><a href="#accelerator">02 GPU T4 ×2</a><a href="#model">03 Model and server</a><a href="#tunnel">04 Cloudflare URL</a><a href="#after">After launch</a><div class="aside-note"><span>MODEL</span><strong>Qwen 27B</strong><small>GGUF · UD-Q4_K_XL</small></div></aside>
+  <article class="docs-article">
+    <div class="eyebrow">GUIDE / 01</div><h1>Deploy<br>on Kaggle.</h1><p class="article-lead">Prepare the cloud runtime, select two T4 GPUs and launch an OpenAI-compatible server with Qwen 27B.</p>
+    <div class="section-label"><span>01</span><span>Kaggle account</span></div>
+    <p>Create an account or sign in at <a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer">kaggle.com</a>. GPU access depends on account status, region and the platform's current quotas.</p>
+    <section class="doc-section" id="verification"><div class="section-label"><span>verification</span><h2>Account verification</h2></div><p>If your account presents a face verification step to enable access, complete it inside Kaggle's official interface. For the face-verification route described here, a passport is not required. Do not send documents to third-party sites or use unofficial verification services.</p><p class="muted-copy">Face verification is not a universal requirement for every user. Kaggle may separately request phone verification or show other GPU access conditions. Follow the actual prompt shown in your account.</p><figure class="guide-figure"><img src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="Kaggle notebook settings menu showing the GPU T4 x2 accelerator option" loading="lazy" width="1280" height="640"><figcaption>Example of the GPU T4 ×2 selection in Kaggle notebook settings.</figcaption></figure></section>
+    <section class="doc-section" id="accelerator"><div class="section-label"><span>accelerator</span><h2>Select GPU T4 ×2</h2></div><ol class="steps"><li>Open <strong>Code → New Notebook</strong>.</li><li>Find the <strong>Accelerator</strong> setting.</li><li>Select <strong>GPU T4 x2</strong>, if it is available.</li><li>Save the settings and wait for the session to start.</li></ol><div class="note"><strong>Note.</strong> P100 is not an equivalent for this setup: the supplied configuration is designed for two T4 GPUs. Availability depends on Kaggle quotas.</div></section>
+    <section class="doc-section" id="model"><div class="section-label"><span>model</span><h2>Model and llama.cpp</h2></div><p>This guide uses the GGUF file <strong>Huihui-Qwen3.8-27B-abliterated-UD-Q4_K_XL.gguf</strong> from the model repository. The source material lists its size at approximately 17.4 GB.</p><p><a href="https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF" target="_blank" rel="noopener noreferrer">Open the model on Hugging Face ↗</a></p><p>Install dependencies in the first notebook cell:</p><div class="code-window" id="code-kaggle-install">
+  <div class="code-head"><span class="code-kind">KAGGLE / PYTHON</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>!pip -q install -U huggingface_hub requests</code></pre>
+</div><p>The next script downloads the model, builds llama.cpp for the T4 architecture, starts the server on loopback and creates a temporary Cloudflare Quick Tunnel.</p><div class="code-window" id="code-kaggle-launch">
+  <div class="code-head"><span class="code-kind">KAGGLE / PYTHON</span><button class="copy-code" type="button" data-copy aria-label="Скопировать код"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Копировать</span></button></div>
+  <pre><code>import os
+import re
+import time
+import subprocess
+import pathlib
+import secrets
+import requests
+
+from huggingface_hub import snapshot_download
+
+# Настройки сессии
+PORT = 8085
+API_KEY = secrets.token_urlsafe(32)
+
+MODEL_DIR = pathlib.Path("/kaggle/working/Qwen3.8-27B")
+MODEL_NAME = "Huihui-Qwen3.8-27B-abliterated-UD-Q4_K_XL.gguf"
+MODEL_PATH = MODEL_DIR / MODEL_NAME
+
+LLAMA_DIR = pathlib.Path("/kaggle/working/llama.cpp")
+SERVER = LLAMA_DIR / "build" / "bin" / "llama-server"
+
+CF_BIN = pathlib.Path("/kaggle/working/cloudflared")
+CF_URL = (
+    "https://github.com/cloudflare/cloudflared/"
+    "releases/latest/download/cloudflared-linux-amd64"
+)
+
+# 1. Скачать модель
+if not MODEL_PATH.exists():
+    snapshot_download(
+        repo_id="huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+        allow_patterns=[MODEL_NAME],
+        local_dir=str(MODEL_DIR),
+    )
+print("Модель готова:", MODEL_PATH)
+
+# 2. Скачать и собрать llama.cpp для T4 (compute capability 7.5)
+if not SERVER.exists():
+    if not LLAMA_DIR.exists():
+        subprocess.run(
+            [
+                "git", "clone", "--depth", "1",
+                "https://github.com/ggml-org/llama.cpp.git",
+                str(LLAMA_DIR),
+            ],
+            check=True,
+        )
+
+    subprocess.run(
+        [
+            "cmake", "-S", ".", "-B", "build",
+            "-DGGML_CUDA=ON",
+            "-DCMAKE_CUDA_ARCHITECTURES=75",
+            "-DGGML_NATIVE=OFF",
+            "-DLLAMA_BUILD_TESTS=OFF",
+            "-DLLAMA_BUILD_EXAMPLES=OFF",
+            "-DLLAMA_CURL=OFF",
+        ],
+        cwd=str(LLAMA_DIR),
+        check=True,
+    )
+    subprocess.run(
+        [
+            "cmake", "--build", "build",
+            "--target", "llama-server",
+            "-j", "2",
+        ],
+        cwd=str(LLAMA_DIR),
+        check=True,
+    )
+print("llama-server собран")
+
+# 3. Скачать cloudflared
+if not CF_BIN.exists():
+    response = requests.get(CF_URL, timeout=120)
+    response.raise_for_status()
+    CF_BIN.write_bytes(response.content)
+    CF_BIN.chmod(0o755)
+print("cloudflared готов")
+
+# 4. Подготовить библиотеки CUDA
+env = os.environ.copy()
+extra = [
+    "/usr/local/nvidia/lib64",
+    "/usr/local/cuda/lib64",
+    "/usr/lib/x86_64-linux-gnu",
+]
+env["LD_LIBRARY_PATH"] = ":".join(
+    extra + [env.get("LD_LIBRARY_PATH", "")]
+)
+
+# 5. Запустить локальный OpenAI-compatible API
+server_log = open("/kaggle/working/llama-server.log", "w")
+srv_proc = subprocess.Popen(
+    [
+        str(SERVER),
+        "-m", str(MODEL_PATH),
+        "-ngl", "99",
+        "--split-mode", "layer",
+        "--tensor-split", "1,1",
+        "-c", "8192",
+        "--host", "127.0.0.1",
+        "--port", str(PORT),
+        "--api-key", API_KEY,
+    ],
+    stdout=server_log,
+    stderr=subprocess.STDOUT,
+    env=env,
+    start_new_session=True,
+)
+
+# 6. Дождаться готовности
+ready = False
+for _ in range(180):
+    time.sleep(2)
+    try:
+        check = requests.get(
+            f"http://127.0.0.1:{PORT}/health",
+            timeout=3,
+        )
+        if check.status_code == 200:
+            ready = True
+            break
+    except requests.RequestException:
+        pass
+
+if not ready:
+    server_log.flush()
+    with open("/kaggle/working/llama-server.log") as file:
+        print(file.read()[-5000:])
+    raise RuntimeError("llama-server не запустился — смотри лог выше")
+
+print("llama-server отвечает")
+
+# 7. Запустить временный Cloudflare Quick Tunnel
+cf_log = open("/kaggle/working/cloudflared.log", "w")
+cf_proc = subprocess.Popen(
+    [
+        str(CF_BIN), "tunnel",
+        "--url", f"http://127.0.0.1:{PORT}",
+        "--no-autoupdate",
+    ],
+    stdout=cf_log,
+    stderr=subprocess.STDOUT,
+    start_new_session=True,
+)
+
+public_url = None
+for _ in range(90):
+    time.sleep(2)
+    cf_log.flush()
+    with open("/kaggle/working/cloudflared.log") as file:
+        logs = file.read()
+
+    match = re.search(
+        r"https://[a-zA-Z0-9-]+\.trycloudflare\.com",
+        logs,
+    )
+    if match:
+        public_url = match.group(0)
+        break
+
+    if cf_proc.poll() is not None:
+        break
+
+if not public_url:
+    with open("/kaggle/working/cloudflared.log") as file:
+        print(file.read()[-5000:])
+    raise RuntimeError("Cloudflare Tunnel не запустился")
+
+print("\n" + "=" * 54)
+print("BASE URL :", public_url + "/v1")
+print("API KEY  :", API_KEY)
+print("MODEL    : local")
+print("=" * 54)
+print("Не публикуй URL и ключ вместе.")</code></pre>
+</div></section>
+    <section class="doc-section" id="tunnel"><div class="section-label"><span>tunnel</span><h2>BASE URL and API KEY</h2></div><p>When the cell finishes, it prints three values:</p><dl class="definition-list"><div><dt>BASE URL</dt><dd>The public address ending in <code>/v1</code>.</dd></div><div><dt>API KEY</dt><dd>A secret key generated at launch.</dd></div><div><dt>MODEL</dt><dd><code>local</code>.</dd></div></dl><p>Store them privately. The Cloudflare Quick Tunnel address is temporary and changes when the tunnel restarts.</p></section>
+    <section class="doc-section" id="after"><div class="section-label"><span>after</span><h2>After launch</h2></div><ul class="plain-list"><li>Keep the Kaggle session running while you use the API.</li><li>Files in <code>/kaggle/working</code> are not persistent storage and may disappear when the session ends.</li><li>11–13 tokens/s is an estimate from the source material, not a guarantee.</li><li>Stop the server and tunnel when you are done.</li></ul><p>Next, <a href="connect.html">connect clients to the API</a>.</p><div class="article-next"><span>NEXT SECTION</span><a href="connect.html"><strong>Connect clients</strong><span>API, Telegram bot and DeepSeek Harness ↗</span></a></div><a class="finish-link" href="thanks.html">I have finished the setup →</a></section>
+  </article>
+</div></main>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark" href="index.html"><span class="wordmark-symbol">Q</span><span>QWEN GUIDE</span></a>
+      <p>An independent community guide. Not affiliated with Kaggle, Hugging Face, Cloudflare or DeepSeek.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="guide.html">Guide</a>
+        <a href="connect.html">Connect</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/Tandi345645321/gaid/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Qwen Guide</span><span>Built for clarity.</span><a href="#main">Back to top ↑</a></div>
+  </footer>
+  <div class="mobile-sticky-cta" data-glass="panel">
+    <a href="guide.html">Continue reading</a><a href="#main" aria-label="Back to top">↑</a>
+  </div>
+  <aside class="consent-banner" data-consent hidden>
+    <div><strong>Your privacy matters</strong><p>Essential browser storage keeps your theme and consent choice. Optional analytics are off until you allow them.</p></div>
+    <div class="consent-actions">
+      <button type="button" class="consent-accept">Allow analytics</button>
+      <button type="button" class="consent-settings">Configure</button>
+      <button type="button" class="consent-necessary">Essential only</button>
+    </div>
+  </aside>
+  <dialog class="consent-dialog" data-consent-dialog>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <span class="eyebrow">PRIVACY</span>
+      <h2>Analytics preferences</h2><p>Optional GA4 analytics only loads after consent and when a measurement ID is configured.</p>
+      <label class="consent-option"><span><strong>Google Analytics 4</strong><small>Anonymous usage statistics, if configured.</small></span><input type="checkbox" data-analytics-toggle></label>
+      <button class="button button-dark" type="button" data-save-consent>Save preferences</button>
+    </form>
+  </dialog>
+</body>
+</html>
