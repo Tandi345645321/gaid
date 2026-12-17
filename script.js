@@ -136,15 +136,7 @@
     }
 
     $$("a[href^='http']").forEach(a=>a.addEventListener("click",()=>track("outbound_click",{link_url:a.href})));
-    const header=$(".site-header");let lastY=window.scrollY,raf=false;
-    window.addEventListener("scroll",()=>{
-      if(raf)return;raf=true;
-      window.requestAnimationFrame(()=>{
-        const y=window.scrollY;
-        if(header){if(y>150&&y>lastY+5)header.classList.add("header-hidden");else if(y<lastY-4||y<80)header.classList.remove("header-hidden")}
-        lastY=y;raf=false;
-      });
-    },{passive:true});
+    // The top navigation stays sticky and visible while scrolling.
 
     if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.matchMedia("(pointer:fine)").matches){
       $$(".button-dark,.button-outline").forEach(button=>{
@@ -164,8 +156,6 @@
     };
     window.addEventListener("scroll",scrollTrack,{passive:true});
 
-    if(window.LiquidGlass&&typeof window.LiquidGlass.auto==="function"){
-      try{window.LiquidGlass.auto()}catch(error){/* CSS glass fallback remains available. */}
-    }
+    // liquid-glass.min.js initialises data-glass elements automatically on load.
   });
 })();
