@@ -49,7 +49,7 @@
   <script defer src="../script.js"></script>
 </head>
 <body data-glass-source="#glass-wallpaper">
-  <div class="glass-wallpaper" id="glass-wallpaper" aria-hidden="true"></div>
+  <img class="glass-wallpaper" id="glass-wallpaper" src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="" aria-hidden="true" loading="eager" crossorigin="anonymous" width="453" height="444">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-glass="panel">
     <div class="header-inner">
@@ -77,21 +77,20 @@
   <main id="main">
 <section class="home-hero page-wrap">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT GUIDE / 2026</div>
-    <h1>Qwen 27B.<br><span class="hero-muted">Run it in the cloud.</span></h1>
-    <p class="hero-description">Launch an OpenAI-compatible API on two NVIDIA T4 GPUs in Kaggle, then connect a Telegram bot or your own tools.</p>
-    <div class="hero-cta"><a class="button button-dark" data-glass="button" href="guide.html">Start the guide <svg viewBox="0 0 20 20"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a><a class="button button-outline" data-glass="button" href="#requirements">View requirements</a></div>
-    <div class="hero-footnote"><span class="footnote-marker"></span><span>A Kaggle account is required. The model runs in a cloud session, not on your computer.</span></div>
-  </div>
-  <div class="hero-aside">
-    <div class="hero-spec-top"><span>MODEL / QWEN 27B</span><span>GGUF · Q4</span></div>
-    <div class="gpu-visual" aria-label="Diagram of two NVIDIA T4 GPUs">
-      <div class="gpu-line gpu-line-a"></div><div class="gpu-line gpu-line-b"></div>
-      <div class="gpu-unit gpu-unit-a"><span>GPU 01</span><strong>T4</strong><small>16 GB VRAM</small></div>
-      <div class="gpu-unit gpu-unit-b"><span>GPU 02</span><strong>T4</strong><small>16 GB VRAM</small></div>
-      <div class="gpu-join"><span>LLAMA.CPP</span></div>
+    <h1>Run Qwen 27B<br><span class="hero-muted">on two T4 GPUs.</span></h1>
+    <p class="hero-description">A step-by-step Kaggle setup, from selecting the accelerators to launching an OpenAI-compatible API and connecting a Telegram bot.</p>
+    <div class="hero-cta">
+      <a class="button button-dark" data-glass="button" href="guide.html">Start the guide <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></a>
+      <a class="button button-outline" data-glass="button" href="#requirements">Configuration <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></a>
     </div>
-    <div class="hero-spec-bottom"><span>TWO T4 / LAYER SPLIT</span><span>17.4 GB</span></div>
+    <p class="hero-footnote"><span class="footnote-marker"></span><span>The model runs in a Kaggle cloud GPU session. No local graphics card is required.</span></p>
+  </div>
+  <div class="hero-visual" data-glass-source="#gpu-selection">
+    <figure class="hero-screenshot">
+      <img id="gpu-selection" src="https://hoang-quoc-trung.github.io/remote-ssh-kaggle-vscode/imgs/choose_gpu.png" alt="Kaggle notebook settings with GPU T4 x2 selected in the Accelerator menu" width="453" height="444" loading="eager" crossorigin="anonymous">
+      <figcaption>Kaggle runtime settings <span>·</span> Accelerator</figcaption>
+    </figure>
+    <div class="glass-selection" data-glass="panel"><strong>GPU T4 ×2</strong></div>
   </div>
 </section>
 <section class="page-wrap quick-facts" id="requirements">
