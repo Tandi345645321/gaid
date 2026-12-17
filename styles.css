@@ -293,6 +293,12 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{color:inhe
  --glass-shade:.08;
  --glass-tint:rgba(255,255,255,.035);
  --glass-accent:var(--color-ink);
+ --glass-drop-rainbow:1.2;
+ --glass-drop-glint:.42;
+ --glass-drop-grow:.14;
+ --glass-drop-speed:18;
+ --glass-drop-stretch:1;
+ --glass-drop-smear:.6;
 }
 .primary-nav a:hover,.primary-nav a[aria-current=page]{
  background:transparent!important;
